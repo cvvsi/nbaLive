@@ -1,7 +1,7 @@
 {
  "date": "2026-12-18",
  "pageDate": null,
- "built": "2026-12-19T10:37:15.657Z",
+ "built": "2026-12-19T11:37:17.056Z",
  "note": "Yahoo Buzz Index: adds/drops/trades across Yahoo leagues that day. ros/start = % rostered / % started. today = partial day so far.",
  "added": [
   {
@@ -30,7 +30,7 @@
    "name": "Goga Bitadze",
    "team": "ORL",
    "pos": "C",
-   "ros": 25,
+   "ros": 26,
    "start": 22,
    "drops": 256,
    "adds": 4319,
@@ -217,7 +217,7 @@
    "name": "Isaiah Stewart",
    "team": "MEM",
    "pos": "PF,C",
-   "ros": 11,
+   "ros": 10,
    "start": 9,
    "drops": 209,
    "adds": 1616,
@@ -437,7 +437,7 @@
    "name": "Tre Jones",
    "team": "CHI",
    "pos": "PG,SG",
-   "ros": 33,
+   "ros": 34,
    "start": 27,
    "drops": 232,
    "adds": 1029,
@@ -868,7 +868,7 @@
    "name": "De'Anthony Melton",
    "team": "GSW",
    "pos": "PG,SG",
-   "ros": 18,
+   "ros": 17,
    "start": 10,
    "drops": 780,
    "adds": 106,
@@ -896,43 +896,43 @@
     "pos": "PF",
     "ros": 7,
     "start": 6,
-    "drops": 37,
-    "adds": 2041,
+    "drops": 45,
+    "adds": 2338,
     "trades": 0,
-    "total": 2078
+    "total": 2383
    },
    {
     "name": "Isaac Okoro",
     "team": "CHI",
     "pos": "SG,SF",
     "ros": 10,
-    "start": 9,
-    "drops": 54,
-    "adds": 1790,
+    "start": 10,
+    "drops": 60,
+    "adds": 2112,
     "trades": 0,
-    "total": 1844
+    "total": 2172
+   },
+   {
+    "name": "Goga Bitadze",
+    "team": "ORL",
+    "pos": "C",
+    "ros": 26,
+    "start": 25,
+    "drops": 45,
+    "adds": 1338,
+    "trades": 7,
+    "total": 1390
    },
    {
     "name": "Ryan Kalkbrenner",
     "team": "CHA",
     "pos": "C",
     "ros": 5,
-    "start": 4,
-    "drops": 29,
-    "adds": 1158,
+    "start": 5,
+    "drops": 35,
+    "adds": 1316,
     "trades": 0,
-    "total": 1187
-   },
-   {
-    "name": "Goga Bitadze",
-    "team": "ORL",
-    "pos": "C",
-    "ros": 25,
-    "start": 25,
-    "drops": 40,
-    "adds": 1152,
-    "trades": 7,
-    "total": 1199
+    "total": 1351
    },
    {
     "name": "Kingston Flemings",
@@ -940,21 +940,10 @@
     "pos": "PG",
     "ros": 38,
     "start": 32,
-    "drops": 27,
-    "adds": 1066,
+    "drops": 30,
+    "adds": 1224,
     "trades": 5,
-    "total": 1098
-   },
-   {
-    "name": "Collin Murray-Boyles",
-    "team": "TOR",
-    "pos": "PF,C",
-    "ros": 63,
-    "start": 32,
-    "drops": 7,
-    "adds": 1013,
-    "trades": 10,
-    "total": 1030
+    "total": 1259
    },
    {
     "name": "Grayson Allen",
@@ -962,10 +951,32 @@
     "pos": "SG,SF",
     "ros": 34,
     "start": 31,
-    "drops": 21,
-    "adds": 1007,
+    "drops": 25,
+    "adds": 1184,
     "trades": 5,
-    "total": 1033
+    "total": 1214
+   },
+   {
+    "name": "Collin Murray-Boyles",
+    "team": "TOR",
+    "pos": "PF,C",
+    "ros": 63,
+    "start": 32,
+    "drops": 10,
+    "adds": 1156,
+    "trades": 10,
+    "total": 1176
+   },
+   {
+    "name": "Jalen Suggs",
+    "team": "ORL",
+    "pos": "PG,SG",
+    "ros": 75,
+    "start": 56,
+    "drops": 7,
+    "adds": 1019,
+    "trades": 10,
+    "total": 1036
    },
    {
     "name": "Luguentz Dort",
@@ -973,10 +984,10 @@
     "pos": "SG,SF",
     "ros": 10,
     "start": 8,
-    "drops": 23,
-    "adds": 899,
+    "drops": 26,
+    "adds": 992,
     "trades": 1,
-    "total": 923
+    "total": 1019
    },
    {
     "name": "Naji Marshall",
@@ -984,32 +995,21 @@
     "pos": "SG,SF,PF",
     "ros": 17,
     "start": 14,
-    "drops": 61,
-    "adds": 898,
+    "drops": 71,
+    "adds": 960,
     "trades": 1,
-    "total": 960
+    "total": 1032
    },
    {
     "name": "Corey Kispert",
     "team": "ATL",
     "pos": "SG,SF",
     "ros": 4,
-    "start": 3,
-    "drops": 11,
-    "adds": 863,
+    "start": 4,
+    "drops": 15,
+    "adds": 951,
     "trades": 2,
-    "total": 876
-   },
-   {
-    "name": "Jalen Suggs",
-    "team": "ORL",
-    "pos": "PG,SG",
-    "ros": 75,
-    "start": 55,
-    "drops": 6,
-    "adds": 862,
-    "trades": 10,
-    "total": 878
+    "total": 968
    },
    {
     "name": "Keaton Wagler",
@@ -1017,10 +1017,10 @@
     "pos": "SG",
     "ros": 22,
     "start": 13,
-    "drops": 52,
-    "adds": 674,
+    "drops": 70,
+    "adds": 725,
     "trades": 2,
-    "total": 728
+    "total": 797
    },
    {
     "name": "Quentin Grimes",
@@ -1028,10 +1028,10 @@
     "pos": "SG,SF",
     "ros": 33,
     "start": 28,
-    "drops": 87,
-    "adds": 654,
+    "drops": 110,
+    "adds": 708,
     "trades": 2,
-    "total": 743
+    "total": 820
    },
    {
     "name": "Brayden Burries",
@@ -1039,10 +1039,10 @@
     "pos": "PG,SG",
     "ros": 49,
     "start": 35,
-    "drops": 56,
-    "adds": 570,
+    "drops": 71,
+    "adds": 687,
     "trades": 6,
-    "total": 632
+    "total": 764
    },
    {
     "name": "Jared McCain",
@@ -1050,21 +1050,10 @@
     "pos": "PG,SG",
     "ros": 44,
     "start": 28,
-    "drops": 19,
-    "adds": 569,
+    "drops": 23,
+    "adds": 650,
     "trades": 8,
-    "total": 596
-   },
-   {
-    "name": "Khaman Maluach",
-    "team": "PHX",
-    "pos": "C",
-    "ros": 38,
-    "start": 23,
-    "drops": 15,
-    "adds": 497,
-    "trades": 1,
-    "total": 513
+    "total": 681
    },
    {
     "name": "Christian Anderson Jr.",
@@ -1072,21 +1061,21 @@
     "pos": "PG",
     "ros": 3,
     "start": 3,
-    "drops": 24,
-    "adds": 463,
+    "drops": 26,
+    "adds": 555,
     "trades": 0,
-    "total": 487
+    "total": 581
    },
    {
-    "name": "Precious Achiuwa",
-    "team": "SAC",
-    "pos": "PF,C",
-    "ros": 14,
-    "start": 9,
-    "drops": 19,
-    "adds": 424,
+    "name": "Khaman Maluach",
+    "team": "PHX",
+    "pos": "C",
+    "ros": 38,
+    "start": 23,
+    "drops": 18,
+    "adds": 540,
     "trades": 1,
-    "total": 444
+    "total": 559
    },
    {
     "name": "Jake LaRavia",
@@ -1094,21 +1083,32 @@
     "pos": "SF,PF",
     "ros": 7,
     "start": 6,
-    "drops": 37,
-    "adds": 413,
+    "drops": 45,
+    "adds": 500,
     "trades": 1,
-    "total": 451
+    "total": 546
+   },
+   {
+    "name": "Precious Achiuwa",
+    "team": "SAC",
+    "pos": "PF,C",
+    "ros": 14,
+    "start": 9,
+    "drops": 24,
+    "adds": 484,
+    "trades": 1,
+    "total": 509
    },
    {
     "name": "Tre Jones",
     "team": "CHI",
     "pos": "PG,SG",
-    "ros": 33,
+    "ros": 34,
     "start": 30,
-    "drops": 27,
-    "adds": 388,
+    "drops": 36,
+    "adds": 461,
     "trades": 3,
-    "total": 418
+    "total": 500
    },
    {
     "name": "Cameron Johnson",
@@ -1116,10 +1116,10 @@
     "pos": "SF,PF",
     "ros": 37,
     "start": 30,
-    "drops": 73,
-    "adds": 359,
+    "drops": 96,
+    "adds": 402,
     "trades": 5,
-    "total": 437
+    "total": 503
    },
    {
     "name": "Buddy Hield",
@@ -1127,10 +1127,21 @@
     "pos": "SG,SF",
     "ros": 16,
     "start": 15,
-    "drops": 85,
-    "adds": 337,
+    "drops": 103,
+    "adds": 384,
     "trades": 3,
-    "total": 425
+    "total": 490
+   },
+   {
+    "name": "Robert Williams III",
+    "team": "POR",
+    "pos": "C",
+    "ros": 8,
+    "start": 7,
+    "drops": 55,
+    "adds": 378,
+    "trades": 0,
+    "total": 433
    },
    {
     "name": "Ja'Kobe Walter",
@@ -1138,21 +1149,10 @@
     "pos": "PG,SG",
     "ros": 21,
     "start": 14,
-    "drops": 54,
-    "adds": 331,
+    "drops": 65,
+    "adds": 365,
     "trades": 3,
-    "total": 388
-   },
-   {
-    "name": "Robert Williams III",
-    "team": "POR",
-    "pos": "C",
-    "ros": 8,
-    "start": 6,
-    "drops": 51,
-    "adds": 330,
-    "trades": 0,
-    "total": 381
+    "total": 433
    },
    {
     "name": "Zuby Ejiofor",
@@ -1160,54 +1160,10 @@
     "pos": "PF",
     "ros": 2,
     "start": 1,
-    "drops": 7,
-    "adds": 326,
+    "drops": 8,
+    "adds": 359,
     "trades": 0,
-    "total": 333
-   },
-   {
-    "name": "Jalen Green",
-    "team": "NOP",
-    "pos": "SG,SF",
-    "ros": 63,
-    "start": 43,
-    "drops": 19,
-    "adds": 312,
-    "trades": 10,
-    "total": 341
-   },
-   {
-    "name": "DeMar DeRozan",
-    "team": "DEN",
-    "pos": "SF,PF",
-    "ros": 31,
-    "start": 23,
-    "drops": 44,
-    "adds": 308,
-    "trades": 2,
-    "total": 354
-   },
-   {
-    "name": "Aaron Nesmith",
-    "team": "IND",
-    "pos": "SG,SF",
-    "ros": 32,
-    "start": 8,
-    "drops": 141,
-    "adds": 307,
-    "trades": 4,
-    "total": 452
-   },
-   {
-    "name": "Zaccharie Risacher",
-    "team": "DAL",
-    "pos": "SF,PF",
-    "ros": 14,
-    "start": 12,
-    "drops": 39,
-    "adds": 307,
-    "trades": 0,
-    "total": 346
+    "total": 367
    },
    {
     "name": "Anthony Black",
@@ -1215,485 +1171,32 @@
     "pos": "PG,SG,SF",
     "ros": 73,
     "start": 66,
-    "drops": 32,
-    "adds": 293,
+    "drops": 43,
+    "adds": 353,
     "trades": 18,
-    "total": 343
+    "total": 414
    },
    {
-    "name": "Aaron Gordon",
-    "team": "LAC",
-    "pos": "PF,C",
-    "ros": 54,
-    "start": 31,
-    "drops": 64,
-    "adds": 286,
-    "trades": 4,
-    "total": 354
-   },
-   {
-    "name": "Daniel Gafford",
-    "team": "DAL",
-    "pos": "C",
-    "ros": 66,
-    "start": 54,
-    "drops": 23,
-    "adds": 278,
-    "trades": 9,
-    "total": 310
-   },
-   {
-    "name": "Toumani Camara",
-    "team": "POR",
-    "pos": "SF,PF",
-    "ros": 68,
-    "start": 48,
-    "drops": 25,
-    "adds": 258,
-    "trades": 9,
-    "total": 292
-   },
-   {
-    "name": "Nic Claxton",
-    "team": "CHI",
-    "pos": "C",
-    "ros": 44,
-    "start": 33,
-    "drops": 78,
-    "adds": 247,
-    "trades": 2,
-    "total": 327
-   },
-   {
-    "name": "Kevin Porter Jr.",
-    "team": "ORL",
-    "pos": "PG,SG",
-    "ros": 25,
-    "start": 21,
-    "drops": 249,
-    "adds": 234,
-    "trades": 3,
-    "total": 486
-   },
-   {
-    "name": "Tristan da Silva",
-    "team": "ORL",
-    "pos": "SF,PF",
-    "ros": 30,
-    "start": 28,
-    "drops": 106,
-    "adds": 233,
-    "trades": 4,
-    "total": 343
-   },
-   {
-    "name": "Bennett Stirtz",
-    "team": "OKC",
-    "pos": "PG",
-    "ros": 4,
-    "start": 2,
-    "drops": 41,
-    "adds": 233,
-    "trades": 2,
-    "total": 276
-   },
-   {
-    "name": "Jalen Smith",
-    "team": "CHI",
-    "pos": "PF,C",
-    "ros": 73,
-    "start": 68,
-    "drops": 53,
-    "adds": 230,
-    "trades": 12,
-    "total": 295
-   },
-   {
-    "name": "Tari Eason",
-    "team": "HOU",
-    "pos": "SG,SF,PF",
-    "ros": 35,
-    "start": 24,
-    "drops": 21,
-    "adds": 222,
-    "trades": 7,
-    "total": 250
-   },
-   {
-    "name": "Mikel Brown Jr.",
-    "team": "BKN",
-    "pos": "PG",
-    "ros": 47,
-    "start": 33,
-    "drops": 50,
-    "adds": 214,
-    "trades": 15,
-    "total": 279
-   }
-  ],
-  "dropped": [
-   {
-    "name": "Ajay Mitchell",
-    "team": "OKC",
-    "pos": "PG,SG,SF",
-    "ros": 83,
-    "start": 53,
-    "drops": 1193,
-    "adds": 19,
-    "trades": 12,
-    "total": 1224
-   },
-   {
-    "name": "Jaxson Hayes",
-    "team": "UTA",
-    "pos": "C",
-    "ros": 18,
-    "start": 14,
-    "drops": 551,
-    "adds": 38,
-    "trades": 6,
-    "total": 595
-   },
-   {
-    "name": "Bones Hyland",
-    "team": "MIN",
-    "pos": "PG,SG",
-    "ros": 41,
-    "start": 26,
-    "drops": 529,
-    "adds": 91,
-    "trades": 15,
-    "total": 635
-   },
-   {
-    "name": "Jakob Poeltl",
-    "team": "TOR",
-    "pos": "C",
-    "ros": 59,
-    "start": 43,
-    "drops": 508,
-    "adds": 34,
-    "trades": 12,
-    "total": 554
-   },
-   {
-    "name": "Danny Wolf",
-    "team": "BKN",
-    "pos": "PF,C",
-    "ros": 21,
-    "start": 15,
-    "drops": 389,
-    "adds": 97,
-    "trades": 6,
-    "total": 492
-   },
-   {
-    "name": "Dillon Brooks",
-    "team": "PHX",
-    "pos": "SF,PF",
-    "ros": 55,
-    "start": 43,
-    "drops": 350,
-    "adds": 42,
-    "trades": 7,
-    "total": 399
-   },
-   {
-    "name": "Isaiah Joe",
-    "team": "DET",
-    "pos": "SG,SF",
-    "ros": 43,
-    "start": 24,
-    "drops": 345,
-    "adds": 64,
-    "trades": 6,
-    "total": 415
-   },
-   {
-    "name": "Aaron Wiggins",
-    "team": "ATL",
-    "pos": "SG,SF",
-    "ros": 34,
-    "start": 21,
-    "drops": 321,
-    "adds": 38,
-    "trades": 5,
-    "total": 364
-   },
-   {
-    "name": "Matisse Thybulle",
-    "team": "LAL",
-    "pos": "SG,SF",
-    "ros": 27,
-    "start": 25,
-    "drops": 305,
-    "adds": 57,
-    "trades": 4,
-    "total": 366
-   },
-   {
-    "name": "Isaiah Stewart",
-    "team": "MEM",
-    "pos": "PF,C",
-    "ros": 11,
-    "start": 7,
-    "drops": 287,
-    "adds": 57,
-    "trades": 1,
-    "total": 345
-   },
-   {
-    "name": "Landry Shamet",
-    "team": "NYK",
-    "pos": "SG,SF",
-    "ros": 14,
-    "start": 8,
-    "drops": 273,
-    "adds": 54,
-    "trades": 3,
-    "total": 330
-   },
-   {
-    "name": "Neemias Queta",
-    "team": "BOS",
-    "pos": "C",
-    "ros": 65,
-    "start": 44,
-    "drops": 255,
-    "adds": 48,
-    "trades": 8,
-    "total": 311
-   },
-   {
-    "name": "Trey Lyles",
-    "team": "MIN",
-    "pos": "PF",
-    "ros": 3,
-    "start": 2,
-    "drops": 252,
-    "adds": 27,
-    "trades": 0,
-    "total": 279
-   },
-   {
-    "name": "Kevin Porter Jr.",
-    "team": "ORL",
-    "pos": "PG,SG",
-    "ros": 25,
-    "start": 21,
-    "drops": 249,
-    "adds": 234,
-    "trades": 3,
-    "total": 486
-   },
-   {
-    "name": "Obi Toppin",
-    "team": "IND",
-    "pos": "SF,PF",
-    "ros": 12,
-    "start": 3,
-    "drops": 235,
-    "adds": 57,
-    "trades": 0,
-    "total": 292
-   },
-   {
-    "name": "Jeremiah Fears",
+    "name": "Jalen Green",
     "team": "NOP",
-    "pos": "PG,SG",
-    "ros": 80,
-    "start": 57,
-    "drops": 219,
-    "adds": 73,
-    "trades": 27,
-    "total": 319
-   },
-   {
-    "name": "Aday Mara",
-    "team": "OKC",
-    "pos": "C",
-    "ros": 62,
-    "start": 45,
-    "drops": 217,
-    "adds": 75,
-    "trades": 15,
-    "total": 307
-   },
-   {
-    "name": "Kris Murray",
-    "team": "MEM",
-    "pos": "SG,SF",
-    "ros": 5,
-    "start": 3,
-    "drops": 209,
-    "adds": 14,
-    "trades": 1,
-    "total": 224
-   },
-   {
-    "name": "Trevon Brazile",
-    "team": "DEN",
-    "pos": "PF",
-    "ros": 4,
-    "start": 3,
-    "drops": 206,
-    "adds": 43,
-    "trades": 1,
-    "total": 250
-   },
-   {
-    "name": "Jordan Poole",
-    "team": "BKN",
-    "pos": "PG,SG",
-    "ros": 15,
-    "start": 10,
-    "drops": 200,
-    "adds": 13,
-    "trades": 3,
-    "total": 216
-   },
-   {
-    "name": "Kelly Oubre Jr.",
-    "team": "IND",
-    "pos": "SF,PF",
-    "ros": 44,
-    "start": 12,
-    "drops": 196,
-    "adds": 131,
-    "trades": 7,
-    "total": 334
-   },
-   {
-    "name": "Maxime Raynaud",
-    "team": "SAC",
-    "pos": "C",
-    "ros": 17,
-    "start": 9,
-    "drops": 194,
-    "adds": 37,
-    "trades": 3,
-    "total": 234
-   },
-   {
-    "name": "Ousmane Dieng",
-    "team": "MIL",
-    "pos": "SF,PF",
-    "ros": 5,
-    "start": 4,
-    "drops": 193,
-    "adds": 9,
-    "trades": 2,
-    "total": 204
-   },
-   {
-    "name": "Morez Johnson Jr.",
-    "team": "DAL",
-    "pos": "PF",
-    "ros": 12,
-    "start": 10,
-    "drops": 189,
-    "adds": 133,
-    "trades": 1,
-    "total": 323
-   },
-   {
-    "name": "Devin Vassell",
-    "team": "SAS",
     "pos": "SG,SF",
     "ros": 63,
-    "start": 47,
-    "drops": 183,
-    "adds": 57,
-    "trades": 12,
-    "total": 252
+    "start": 43,
+    "drops": 20,
+    "adds": 349,
+    "trades": 10,
+    "total": 379
    },
    {
-    "name": "Brook Lopez",
-    "team": "LAC",
-    "pos": "C",
-    "ros": 39,
-    "start": 27,
-    "drops": 176,
-    "adds": 106,
-    "trades": 8,
-    "total": 290
-   },
-   {
-    "name": "Sam Merrill",
-    "team": "CLE",
-    "pos": "SG,SF",
-    "ros": 9,
-    "start": 6,
-    "drops": 169,
-    "adds": 96,
-    "trades": 1,
-    "total": 266
-   },
-   {
-    "name": "Isaiah Jackson",
-    "team": "LAC",
-    "pos": "C",
-    "ros": 7,
-    "start": 4,
-    "drops": 168,
-    "adds": 20,
-    "trades": 2,
-    "total": 190
-   },
-   {
-    "name": "De'Andre Hunter",
-    "team": "SAC",
+    "name": "Zaccharie Risacher",
+    "team": "DAL",
     "pos": "SF,PF",
-    "ros": 42,
-    "start": 29,
-    "drops": 166,
-    "adds": 138,
-    "trades": 3,
-    "total": 307
-   },
-   {
-    "name": "Jaylen Wells",
-    "team": "MEM",
-    "pos": "SG,SF",
-    "ros": 16,
-    "start": 11,
-    "drops": 164,
-    "adds": 17,
-    "trades": 1,
-    "total": 182
-   },
-   {
-    "name": "Dejounte Murray",
-    "team": "PHX",
-    "pos": "PG,SG",
-    "ros": 88,
-    "start": 55,
-    "drops": 164,
-    "adds": 82,
-    "trades": 11,
-    "total": 257
-   },
-   {
-    "name": "Charles Bassey",
-    "team": "GSW",
-    "pos": "C",
-    "ros": 19,
-    "start": 14,
-    "drops": 163,
-    "adds": 83,
-    "trades": 3,
-    "total": 249
-   },
-   {
-    "name": "Duncan Robinson",
-    "team": "DET",
-    "pos": "SG,SF",
-    "ros": 41,
-    "start": 29,
-    "drops": 160,
-    "adds": 98,
-    "trades": 9,
-    "total": 267
+    "ros": 14,
+    "start": 12,
+    "drops": 50,
+    "adds": 335,
+    "trades": 0,
+    "total": 385
    },
    {
     "name": "Aaron Nesmith",
@@ -1701,32 +1204,507 @@
     "pos": "SG,SF",
     "ros": 32,
     "start": 8,
-    "drops": 141,
-    "adds": 307,
+    "drops": 193,
+    "adds": 333,
     "trades": 4,
-    "total": 452
+    "total": 530
    },
    {
-    "name": "Ryan Conwell",
-    "team": "MIA",
-    "pos": "SG",
-    "ros": 7,
-    "start": 5,
-    "drops": 140,
-    "adds": 63,
-    "trades": 0,
-    "total": 203
+    "name": "Daniel Gafford",
+    "team": "DAL",
+    "pos": "C",
+    "ros": 66,
+    "start": 54,
+    "drops": 32,
+    "adds": 325,
+    "trades": 9,
+    "total": 366
    },
    {
-    "name": "Alex Caruso",
+    "name": "DeMar DeRozan",
+    "team": "DEN",
+    "pos": "SF,PF",
+    "ros": 31,
+    "start": 23,
+    "drops": 65,
+    "adds": 325,
+    "trades": 2,
+    "total": 392
+   },
+   {
+    "name": "Aaron Gordon",
+    "team": "LAC",
+    "pos": "PF,C",
+    "ros": 54,
+    "start": 31,
+    "drops": 86,
+    "adds": 312,
+    "trades": 4,
+    "total": 402
+   },
+   {
+    "name": "Toumani Camara",
+    "team": "POR",
+    "pos": "SF,PF",
+    "ros": 68,
+    "start": 49,
+    "drops": 31,
+    "adds": 296,
+    "trades": 9,
+    "total": 336
+   },
+   {
+    "name": "Nic Claxton",
+    "team": "CHI",
+    "pos": "C",
+    "ros": 44,
+    "start": 33,
+    "drops": 92,
+    "adds": 282,
+    "trades": 2,
+    "total": 376
+   },
+   {
+    "name": "Tristan da Silva",
+    "team": "ORL",
+    "pos": "SF,PF",
+    "ros": 30,
+    "start": 28,
+    "drops": 122,
+    "adds": 273,
+    "trades": 4,
+    "total": 399
+   },
+   {
+    "name": "Bennett Stirtz",
     "team": "OKC",
+    "pos": "PG",
+    "ros": 4,
+    "start": 2,
+    "drops": 49,
+    "adds": 263,
+    "trades": 2,
+    "total": 314
+   },
+   {
+    "name": "Jalen Smith",
+    "team": "CHI",
+    "pos": "PF,C",
+    "ros": 73,
+    "start": 68,
+    "drops": 68,
+    "adds": 260,
+    "trades": 12,
+    "total": 340
+   },
+   {
+    "name": "Tari Eason",
+    "team": "HOU",
+    "pos": "SG,SF,PF",
+    "ros": 35,
+    "start": 24,
+    "drops": 31,
+    "adds": 254,
+    "trades": 7,
+    "total": 292
+   },
+   {
+    "name": "Kevin Porter Jr.",
+    "team": "ORL",
+    "pos": "PG,SG",
+    "ros": 25,
+    "start": 21,
+    "drops": 296,
+    "adds": 253,
+    "trades": 3,
+    "total": 552
+   },
+   {
+    "name": "Mikel Brown Jr.",
+    "team": "BKN",
+    "pos": "PG",
+    "ros": 47,
+    "start": 33,
+    "drops": 69,
+    "adds": 247,
+    "trades": 15,
+    "total": 331
+   }
+  ],
+  "dropped": [
+   {
+    "name": "Ajay Mitchell",
+    "team": "OKC",
+    "pos": "PG,SG,SF",
+    "ros": 82,
+    "start": 52,
+    "drops": 1454,
+    "adds": 21,
+    "trades": 12,
+    "total": 1487
+   },
+   {
+    "name": "Bones Hyland",
+    "team": "MIN",
+    "pos": "PG,SG",
+    "ros": 41,
+    "start": 26,
+    "drops": 680,
+    "adds": 97,
+    "trades": 15,
+    "total": 792
+   },
+   {
+    "name": "Jaxson Hayes",
+    "team": "UTA",
+    "pos": "C",
+    "ros": 18,
+    "start": 13,
+    "drops": 675,
+    "adds": 39,
+    "trades": 6,
+    "total": 720
+   },
+   {
+    "name": "Jakob Poeltl",
+    "team": "TOR",
+    "pos": "C",
+    "ros": 59,
+    "start": 43,
+    "drops": 631,
+    "adds": 34,
+    "trades": 12,
+    "total": 677
+   },
+   {
+    "name": "Danny Wolf",
+    "team": "BKN",
+    "pos": "PF,C",
+    "ros": 21,
+    "start": 15,
+    "drops": 488,
+    "adds": 107,
+    "trades": 6,
+    "total": 601
+   },
+   {
+    "name": "Dillon Brooks",
+    "team": "PHX",
+    "pos": "SF,PF",
+    "ros": 55,
+    "start": 43,
+    "drops": 454,
+    "adds": 44,
+    "trades": 7,
+    "total": 505
+   },
+   {
+    "name": "Isaiah Joe",
+    "team": "DET",
     "pos": "SG,SF",
-    "ros": 28,
-    "start": 11,
-    "drops": 138,
-    "adds": 94,
+    "ros": 43,
+    "start": 24,
+    "drops": 448,
+    "adds": 74,
+    "trades": 6,
+    "total": 528
+   },
+   {
+    "name": "Aaron Wiggins",
+    "team": "ATL",
+    "pos": "SG,SF",
+    "ros": 34,
+    "start": 21,
+    "drops": 423,
+    "adds": 38,
+    "trades": 5,
+    "total": 466
+   },
+   {
+    "name": "Matisse Thybulle",
+    "team": "LAL",
+    "pos": "SG,SF",
+    "ros": 27,
+    "start": 25,
+    "drops": 371,
+    "adds": 61,
+    "trades": 4,
+    "total": 436
+   },
+   {
+    "name": "Isaiah Stewart",
+    "team": "MEM",
+    "pos": "PF,C",
+    "ros": 10,
+    "start": 7,
+    "drops": 335,
+    "adds": 60,
     "trades": 1,
-    "total": 233
+    "total": 396
+   },
+   {
+    "name": "Landry Shamet",
+    "team": "NYK",
+    "pos": "SG,SF",
+    "ros": 14,
+    "start": 8,
+    "drops": 331,
+    "adds": 54,
+    "trades": 3,
+    "total": 388
+   },
+   {
+    "name": "Neemias Queta",
+    "team": "BOS",
+    "pos": "C",
+    "ros": 65,
+    "start": 44,
+    "drops": 328,
+    "adds": 49,
+    "trades": 8,
+    "total": 385
+   },
+   {
+    "name": "Kevin Porter Jr.",
+    "team": "ORL",
+    "pos": "PG,SG",
+    "ros": 25,
+    "start": 21,
+    "drops": 296,
+    "adds": 253,
+    "trades": 3,
+    "total": 552
+   },
+   {
+    "name": "Trey Lyles",
+    "team": "MIN",
+    "pos": "PF",
+    "ros": 3,
+    "start": 2,
+    "drops": 292,
+    "adds": 28,
+    "trades": 0,
+    "total": 320
+   },
+   {
+    "name": "Obi Toppin",
+    "team": "IND",
+    "pos": "SF,PF",
+    "ros": 12,
+    "start": 3,
+    "drops": 288,
+    "adds": 60,
+    "trades": 0,
+    "total": 348
+   },
+   {
+    "name": "Jeremiah Fears",
+    "team": "NOP",
+    "pos": "PG,SG",
+    "ros": 80,
+    "start": 57,
+    "drops": 273,
+    "adds": 77,
+    "trades": 27,
+    "total": 377
+   },
+   {
+    "name": "Aday Mara",
+    "team": "OKC",
+    "pos": "C",
+    "ros": 62,
+    "start": 45,
+    "drops": 271,
+    "adds": 85,
+    "trades": 15,
+    "total": 371
+   },
+   {
+    "name": "Kelly Oubre Jr.",
+    "team": "IND",
+    "pos": "SF,PF",
+    "ros": 44,
+    "start": 12,
+    "drops": 262,
+    "adds": 140,
+    "trades": 7,
+    "total": 409
+   },
+   {
+    "name": "Kris Murray",
+    "team": "MEM",
+    "pos": "SG,SF",
+    "ros": 5,
+    "start": 3,
+    "drops": 252,
+    "adds": 14,
+    "trades": 1,
+    "total": 267
+   },
+   {
+    "name": "Jordan Poole",
+    "team": "BKN",
+    "pos": "PG,SG",
+    "ros": 15,
+    "start": 10,
+    "drops": 249,
+    "adds": 14,
+    "trades": 3,
+    "total": 266
+   },
+   {
+    "name": "Trevon Brazile",
+    "team": "DEN",
+    "pos": "PF",
+    "ros": 4,
+    "start": 3,
+    "drops": 241,
+    "adds": 45,
+    "trades": 1,
+    "total": 287
+   },
+   {
+    "name": "Morez Johnson Jr.",
+    "team": "DAL",
+    "pos": "PF",
+    "ros": 12,
+    "start": 10,
+    "drops": 236,
+    "adds": 142,
+    "trades": 1,
+    "total": 379
+   },
+   {
+    "name": "Devin Vassell",
+    "team": "SAS",
+    "pos": "SG,SF",
+    "ros": 63,
+    "start": 46,
+    "drops": 236,
+    "adds": 64,
+    "trades": 12,
+    "total": 312
+   },
+   {
+    "name": "Brook Lopez",
+    "team": "LAC",
+    "pos": "C",
+    "ros": 39,
+    "start": 27,
+    "drops": 234,
+    "adds": 112,
+    "trades": 8,
+    "total": 354
+   },
+   {
+    "name": "Maxime Raynaud",
+    "team": "SAC",
+    "pos": "C",
+    "ros": 17,
+    "start": 9,
+    "drops": 225,
+    "adds": 38,
+    "trades": 3,
+    "total": 266
+   },
+   {
+    "name": "Ousmane Dieng",
+    "team": "MIL",
+    "pos": "SF,PF",
+    "ros": 5,
+    "start": 4,
+    "drops": 224,
+    "adds": 9,
+    "trades": 2,
+    "total": 235
+   },
+   {
+    "name": "Sam Merrill",
+    "team": "CLE",
+    "pos": "SG,SF",
+    "ros": 9,
+    "start": 6,
+    "drops": 215,
+    "adds": 100,
+    "trades": 1,
+    "total": 316
+   },
+   {
+    "name": "De'Andre Hunter",
+    "team": "SAC",
+    "pos": "SF,PF",
+    "ros": 42,
+    "start": 29,
+    "drops": 214,
+    "adds": 145,
+    "trades": 3,
+    "total": 362
+   },
+   {
+    "name": "Jaylen Wells",
+    "team": "MEM",
+    "pos": "SG,SF",
+    "ros": 16,
+    "start": 11,
+    "drops": 210,
+    "adds": 18,
+    "trades": 1,
+    "total": 229
+   },
+   {
+    "name": "Dejounte Murray",
+    "team": "PHX",
+    "pos": "PG,SG",
+    "ros": 88,
+    "start": 54,
+    "drops": 207,
+    "adds": 83,
+    "trades": 11,
+    "total": 301
+   },
+   {
+    "name": "Charles Bassey",
+    "team": "GSW",
+    "pos": "C",
+    "ros": 19,
+    "start": 14,
+    "drops": 204,
+    "adds": 87,
+    "trades": 3,
+    "total": 294
+   },
+   {
+    "name": "Isaiah Jackson",
+    "team": "LAC",
+    "pos": "C",
+    "ros": 7,
+    "start": 4,
+    "drops": 196,
+    "adds": 21,
+    "trades": 2,
+    "total": 219
+   },
+   {
+    "name": "Duncan Robinson",
+    "team": "DET",
+    "pos": "SG,SF",
+    "ros": 41,
+    "start": 29,
+    "drops": 193,
+    "adds": 101,
+    "trades": 9,
+    "total": 303
+   },
+   {
+    "name": "Aaron Nesmith",
+    "team": "IND",
+    "pos": "SG,SF",
+    "ros": 32,
+    "start": 8,
+    "drops": 193,
+    "adds": 333,
+    "trades": 4,
+    "total": 530
    },
    {
     "name": "Scoot Henderson",
@@ -1734,10 +1712,21 @@
     "pos": "PG",
     "ros": 27,
     "start": 22,
-    "drops": 132,
-    "adds": 104,
+    "drops": 174,
+    "adds": 113,
     "trades": 7,
-    "total": 243
+    "total": 294
+   },
+   {
+    "name": "Alex Caruso",
+    "team": "OKC",
+    "pos": "SG,SF",
+    "ros": 28,
+    "start": 11,
+    "drops": 172,
+    "adds": 102,
+    "trades": 1,
+    "total": 275
    },
    {
     "name": "Wendell Carter Jr.",
@@ -1745,10 +1734,10 @@
     "pos": "C",
     "ros": 73,
     "start": 56,
-    "drops": 126,
+    "drops": 167,
     "adds": 18,
     "trades": 9,
-    "total": 153
+    "total": 194
    },
    {
     "name": "T.J. McConnell",
@@ -1756,21 +1745,32 @@
     "pos": "PG",
     "ros": 6,
     "start": 1,
-    "drops": 124,
-    "adds": 113,
+    "drops": 165,
+    "adds": 115,
     "trades": 0,
-    "total": 237
+    "total": 280
    },
    {
-    "name": "Max Strus",
-    "team": "LAC",
-    "pos": "SF,PF",
-    "ros": 5,
-    "start": 3,
-    "drops": 122,
-    "adds": 65,
+    "name": "Ryan Conwell",
+    "team": "MIA",
+    "pos": "SG",
+    "ros": 7,
+    "start": 5,
+    "drops": 162,
+    "adds": 67,
     "trades": 0,
-    "total": 187
+    "total": 229
+   },
+   {
+    "name": "Dominick Barlow",
+    "team": "PHI",
+    "pos": "PF,C",
+    "ros": 5,
+    "start": 1,
+    "drops": 151,
+    "adds": 7,
+    "trades": 1,
+    "total": 159
    }
   ]
  }
