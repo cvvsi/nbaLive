@@ -1072,7 +1072,7 @@ body[data-page="today"] .yattr,body[data-page="matchup"] .yattr,body[data-page="
   #densBtn{display:none!important}
   .bxw #list.wide{grid-template-columns:1fr;column-gap:0}
   .bxw #list,.cw{min-width:0}
-  .cw{--cwg:22px 36px minmax(150px,1fr) 46px 40px 40px 34px 34px 34px 30px 58px 48px 34px 34px 34px 34px 34px minmax(70px,.7fr) 54px;
+  .cw{--cwg:22px 36px minmax(140px,1fr) 46px 40px 40px 34px 34px 34px 30px 58px 48px 34px 34px 34px 34px 34px minmax(70px,.7fr) 54px;
     display:grid;grid-template-columns:var(--cwg);align-items:center;column-gap:8px;padding:6px 4px}
   .cw .rk{font:500 12px/1 var(--num);color:var(--dim);text-align:right}
   .cw .mug{padding:0}.cw .mug .pos{display:none}
@@ -1091,7 +1091,7 @@ body[data-page="today"] .yattr,body[data-page="matchup"] .yattr,body[data-page="
   .bxw #list.wide .thead{grid-column:1/-1}
 }
 @media (min-width:1100px) and (max-width:1399px){
-  .cw{--cwg:20px 32px minmax(120px,1fr) 40px 34px 34px 30px 30px 30px 26px 52px 42px 30px 30px 30px 30px 30px 0px 50px;column-gap:6px}.cw .w5{display:none}
+  .cw{--cwg:20px 32px minmax(100px,1fr) 40px 34px 34px 30px 30px 30px 26px 52px 42px 26px 26px 26px 26px 26px 0px 50px;column-gap:5px}.cw .w5{display:none}
   .cw .ws.wb{font-size:19px}
 }
 @media (min-width:1100px){
@@ -4917,7 +4917,7 @@ function psLogHTML(){const L=S.ps&&S.ps.log;if(!L)return`<p class="lgk">${S.ps&&
   if(!L.length)return`<p class="lgk">No regular-season games yet.</p>`;
   const act=SCATS.filter(c=>!S.punt.has(c.k)),V=g=>act.length?act.reduce((a,c)=>a+g.z[c.k],0)/act.length:0,md=d=>{const t=new Date(d);return isNaN(t)?"":(t.getMonth()+1)+"/"+t.getDate()};
   const avg=(gs,k)=>gs.reduce((a,g)=>a+g[k],0)/gs.length;
-  const win=WINS.map(w=>[winN(L,w),w.n]).filter(([n])=>n).map(([n,l])=>{const gs=L.slice(0,n),fga=avg(gs,"fga"),fta=avg(gs,"fta");
+  const win=WINS.map(w=>[winN(L,w),isDesk()?w.n:w.l]).filter(([n])=>n).map(([n,l])=>{const gs=L.slice(0,n),fga=avg(gs,"fga"),fta=avg(gs,"fta");
     return`<tr><td>${l} <i class="psg">${n}g</i></td><td>${f1(avg(gs,"min"))}</td>${["pts","reb","ast","tpm","stl","blk","to"].map(k=>`<td class="${nh(k).trim()}">${f1(avg(gs,k))}</td>`).join("")}<td>${fga?(avg(gs,"fgm")/fga).toFixed(3).replace(/^0/,""):"–"}</td><td>${fta?(avg(gs,"ftm")/fta).toFixed(3).replace(/^0/,""):"–"}</td><td class="vl ${vcls(gs.reduce((a,g)=>a+V(g),0)/gs.length)}">${sgn(gs.reduce((a,g)=>a+V(g),0)/gs.length)}</td></tr>`}).join("");
   loadUsg(S.ps.id,L.slice(0,10));
   const rows=L.slice(0,10).map(g=>{const v=V(g),cats=["tpm","stl","blk","to"].map(k=>`<span class="sm${nh(k)}"><b>${g[k]}</b><i>${CL[k]}</i></span>`).join("")
@@ -5021,7 +5021,7 @@ function gameChart(gs,val,o){const W=isDesk()?440:360,mk=o.mk,H=mk?166:150,n=gs.
   // past ~40 games: only flagged games keep a dot, marks get smaller, dates turn into month labels
   const dense=n>40,MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],step=Math.ceil(n/(isDesk()?8:5));
   const xl=dense?gs.map((gm,i)=>{const d=new Date(gm.date),p=i?new Date(gs[i-1].date):null;return isNaN(d)||(p&&p.getMonth()===d.getMonth())?"":`<text x="${X(i)}" y="${H-8}" class="gx" style="text-anchor:start">${MO[d.getMonth()]}</text>`}).join("")
-    :gs.map((gm,i)=>i%step&&i!==n-1?"":`<text x="${X(i)}" y="${H-8}" class="gx"${i===n-1?' style="text-anchor:end"':""}>${(d=>isNaN(d)?"":(d.getMonth()+1)+"/"+d.getDate())(new Date(gm.date))}</text>`).join("");
+    :gs.map((gm,i)=>i!==n-1&&(i%step||n-1-i<step*.7)?"":`<text x="${X(i)}" y="${H-8}" class="gx"${i===n-1?' style="text-anchor:end"':""}>${(d=>isNaN(d)?"":(d.getMonth()+1)+"/"+d.getDate())(new Date(gm.date))}</text>`).join("");
   // marks under each game: F foul trouble, B blowout, ▼ minutes down with neither
   const ML={f:"F",b:"B",x:"▼"},marks=mk?gs.map((_,i)=>mk[i]?`<text x="${X(i)}" y="${H-24}" class="gmk gmk${mk[i].c}"${dense?' style="font-size:8px"':""}><title>${esc(mk[i].t)}</title>${ML[mk[i].c]}</text>`:"").join(""):"";
   return`<svg viewBox="0 0 ${W} ${H}" class="vchart gchart"><defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="gfa"/><stop offset="1" class="gfb"/></linearGradient></defs>
@@ -5268,7 +5268,7 @@ function renderSheet(){
     {const nl=newsLine(id);if(nl)h.push(nl)}
     if(rq&&S.rk){const m=S.mv[id];
       h.push(`<section class="blk"><h3>${9-S.punt.size}-cat rank <span>top ${TOP} start · top ${ROST} rostered</span></h3><div class="tiles">${WINS.map(w=>{const a=rq.w[w.k];
-        return tile(w.t,a?S.rk[w.k][id]:0,a?a[0]+"g · "+Math.round(a[1])+"m":"",w.k==="d7"&&m?(m.hot?"up":m.cold?"dn":""):"")}).join("")}</div>
+        return tile(w.t,a?S.rk[w.k][id]:0,a?a[0]+(isDesk()?"g · ":"g·")+Math.round(a[1])+"m":"",w.k==="d7"&&m?(m.hot?"up":m.cold?"dn":""):"")}).join("")}</div>
         ${q&&B?`<div class="tiles t3">${tile("Now",B.now[id],"this season")}${tile("Projected",hasPj(q)?B.x[id]:0,q.b?"if luck evens out":q.rk?"rookie estimate":"no baseline",B.v[id]==="buy"?"up":B.v[id]==="sell"?"dn":"")}${tile("Last season",B.ly[id],"final rank")}</div>`:""}</section>`);const rc=rankChart(id);if(rc)h.push(`<section class="blk rkblk">${rc}</section>`)}
     {const cs=[psPct(id,q),psPctAct(id,q,rq),psDaily(id,q)].filter(Boolean);
       // two side by side on desktop; with all three, the two category charts pair up and tonight goes under
@@ -5374,7 +5374,7 @@ function linesHTML(id,q,rq){
     for(const x of rows){if(!x.z)x.z=pjZ(x.l);if(x.r==null&&!x.tot)x.r=xr(x.l)}}
   if(S.psLn==="act"){
     const lf=R&&R.lf,ci=k=>2+R.cats.indexOf(k);
-    for(const[w,lab,sub]ofWINS.map(w=>[w.k,w.n,""])){
+    for(const[w,lab,sub]of WINS.map(w=>[w.k,w.n,""])){
       const a=rq&&rq.w[w],L=rq&&rq.l&&rq.l[w];if(!a||!L||!lf)continue;const l={min:a[1]};lf.forEach((k,i)=>l[k]=L[i]);
       rows.push({lab,sub,g:a[0],l,z:Object.fromEntries(LNK.map(k=>[k,a[ci(k)]])),r:S.rk&&S.rk[w]&&S.rk[w][id],sel:w==="season"})}
     if(q&&q.b&&G.ly&&G.ly[id]){const F=G.rates,b=k=>q.b[F.indexOf(k)],mp=b("mpg"),pg=k=>b(k)*mp/36,ly=G.ly[id];
