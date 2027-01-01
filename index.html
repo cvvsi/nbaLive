@@ -468,11 +468,11 @@ body.sheetopen.hidebars .bar{transform:none}
 /* Season / 30 / 14 / 7-day ranks beside the name: "is this guy rosterable?" at a glance.
    Top-100 reads green, outside 130 fades, so a hot night from a deep-bench guy stands out.
    Their labels live once in the sticky ruler (.rkh), on the same 4-column grid. */
-.rks,.rkh{display:grid;grid-template-columns:repeat(4,27px);gap:3px;text-align:center;margin-left:auto;flex:none}
+.rks,.rkh{display:grid;grid-template-columns:repeat(5,27px);gap:3px;text-align:center;margin-left:auto;flex:none}
 .rks span{font:500 12px/1 var(--num);font-variant-numeric:tabular-nums;color:var(--ink)}
 .rks .hi{color:var(--pos);font-weight:600}
 .rks .lo,.rks .na{color:var(--dim)}
-/* Movers: the 3G cell gets a pill when it's well above (riser) or below (faller) the season
+/* Movers: the 1W (last week) cell gets a pill when it's well above (riser) or below (faller) the season
    line; ▲n after minutes marks a minutes jump. Only flagged rows change, so the list stays calm. */
 .rks span{border-radius:3px;padding-block:3px}
 .rks .up{background:color-mix(in oklab,var(--pos) 24%,transparent)}
@@ -610,7 +610,7 @@ body.sheetopen.hidebars .bar{transform:none}
 .bg i,.sm i{font-style:normal;color:var(--dim)}
 .bg i{font:500 13px/1 var(--name)}
 .off{opacity:.38}.off b{text-decoration:line-through;text-decoration-thickness:1px}
-.lad{margin-left:auto;display:grid;grid-template-columns:repeat(4,30px);gap:2px;text-align:center;flex:none}
+.lad{margin-left:auto;display:grid;grid-template-columns:repeat(5,27px);gap:2px;text-align:center;flex:none}
 .lad span{display:flex;flex-direction:column;gap:2px;padding:3px 0 2px;border-radius:4px}
 .lad i{font:600 8.5px/1 var(--name);letter-spacing:.07em;font-style:normal;color:var(--dim)}
 .lad b{font:500 12px/1 var(--num);color:var(--ink)}
@@ -686,7 +686,7 @@ body.sheetopen.hidebars .bar{transform:none}
 .sg div i{display:block;margin-top:3px;font:600 10px/1.2 var(--name);letter-spacing:.06em;font-style:normal;color:var(--dim)}
 .sg div i em{font:500 10.5px/1 var(--num);font-style:normal;letter-spacing:0}
 .sg .role b{color:var(--dim)}
-.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 .tiles.t3{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:6px}
 .tl{background:var(--panel);border-radius:9px;padding:9px 9px 8px}
 .tl i{display:block;font:600 10px/1 var(--name);letter-spacing:.07em;font-style:normal;color:var(--dim);text-transform:uppercase}
@@ -1027,7 +1027,7 @@ body[data-page="today"] .yattr,body[data-page="matchup"] .yattr,body[data-page="
   .psp{max-width:480px}
 }
 
-/* Buzz rows: Yahoo's adds or drops for the day, then my ranks (Szn / 3G / Proj) and a Follow /
+/* Buzz rows: Yahoo's adds or drops for the day, then my ranks (1W / Szn / Proj) and a Follow /
    Fade read built only from those numbers. */
 .bzl{margin-top:4px;font:500 12.5px/1.35 var(--name);color:var(--dim);display:flex;flex-wrap:wrap;gap:1px 8px}
 .bzl .n{font:600 12px/1.35 var(--num);color:var(--ink)}
@@ -1072,7 +1072,7 @@ body[data-page="today"] .yattr,body[data-page="matchup"] .yattr,body[data-page="
   #densBtn{display:none!important}
   .bxw #list.wide{grid-template-columns:1fr;column-gap:0}
   .bxw #list,.cw{min-width:0}
-  .cw{--cwg:22px 36px minmax(150px,1fr) 46px 40px 40px 34px 34px 34px 30px 58px 48px 34px 34px 34px 34px minmax(70px,.7fr) 54px;
+  .cw{--cwg:22px 36px minmax(150px,1fr) 46px 40px 40px 34px 34px 34px 30px 58px 48px 34px 34px 34px 34px 34px minmax(70px,.7fr) 54px;
     display:grid;grid-template-columns:var(--cwg);align-items:center;column-gap:8px;padding:6px 4px}
   .cw .rk{font:500 12px/1 var(--num);color:var(--dim);text-align:right}
   .cw .mug{padding:0}.cw .mug .pos{display:none}
@@ -1091,7 +1091,7 @@ body[data-page="today"] .yattr,body[data-page="matchup"] .yattr,body[data-page="
   .bxw #list.wide .thead{grid-column:1/-1}
 }
 @media (min-width:1100px) and (max-width:1399px){
-  .cw{--cwg:20px 32px minmax(120px,1fr) 40px 34px 34px 30px 30px 30px 26px 52px 42px 30px 30px 30px 30px 0px 50px;column-gap:6px}.cw .w5{display:none}
+  .cw{--cwg:20px 32px minmax(120px,1fr) 40px 34px 34px 30px 30px 30px 26px 52px 42px 30px 30px 30px 30px 30px 0px 50px;column-gap:6px}.cw .w5{display:none}
   .cw .ws.wb{font-size:19px}
 }
 @media (min-width:1100px){
@@ -1154,7 +1154,7 @@ body[data-page="today"] .yattr,body[data-page="matchup"] .yattr,body[data-page="
      together; the sync time already sits in the top bar's league chip */
   .ruler.pjv>div,.ruler.rkv>div{display:flex;flex-wrap:wrap;align-items:center;column-gap:14px}
   .ruler.pjv>div>#subnav,.ruler.rkv>div>#subnav{flex-basis:100%}
-  /* the view switch (Season / Week / Today, or Szn / 14D / 7D / L3) stays at the far right; the
+  /* the view switch (Season / Week / Today, or 1W / 2W / 1M / 2M / Szn) stays at the far right; the
      controls that come and go (Per g / Total, the week picker, All / Available / Mine) sit to its
      left, so switching views never moves it */
   .ruler.pjv .meta:not(.lgrow),.ruler.rkv .meta:not(.lgrow),.ruler.pjv .meta .sorts,.ruler.rkv .meta .sorts{display:contents}
@@ -1231,7 +1231,7 @@ body[data-page="today"] .yattr,body[data-page="matchup"] .yattr,body[data-page="
 .pct{display:grid;gap:8px}.pcr{display:grid;grid-template-columns:36px 1fr 40px 44px 44px;column-gap:8px;align-items:center;font:500 12px/1 var(--num)}
 .pcr>b{font:600 12px/1 var(--name)}.pcb{height:8px;border-radius:4px;background:var(--cell);overflow:hidden}.pcb i{display:block;height:100%;background:var(--dim)}.pcb i.up{background:var(--pos)}.pcb i.dn{background:var(--neg)}
 .pcr>em{font-style:normal;text-align:right;color:var(--ink);font-weight:600}.pcr>em.up{color:var(--pos)}.pcr>em.dn{color:var(--neg)}.pcv{text-align:right;font-weight:600}.pcs{text-align:right;color:var(--dim)}.pcr.off{opacity:.4}
-.pcr.pch{font:600 10px/1 var(--name);letter-spacing:.05em;text-transform:uppercase;color:var(--dim)}.pcr.pch>em,.pcr.pch .pcv{color:var(--dim);font-weight:600}
+.psg{font:500 10.5px/1 var(--num);font-style:normal;color:var(--dim)}.pcr.pch{font:600 10px/1 var(--name);letter-spacing:.05em;text-transform:uppercase;color:var(--dim)}.pcr.pch>em,.pcr.pch .pcv{color:var(--dim);font-weight:600}
 .ov2{display:grid;grid-template-columns:1fr;gap:0 28px}.ov2>.blk{min-width:0}
 .dly td,.dly th{text-align:right}.dly td:first-child,.dly th:first-child{text-align:left}.dly td.up{color:var(--pos);font-weight:600}.dly td.dn{color:var(--neg);font-weight:600}
 .dlyv{display:flex;gap:16px;flex-wrap:wrap;font:500 12.5px/1.3 var(--name);color:var(--dim);margin-top:8px}.dlyv b{font-family:var(--num)}
@@ -1342,10 +1342,10 @@ button,a,input,select,textarea,label,summary,[role=button]{touch-action:manipula
   </div>
   <div><p><b>Value</b> is a player's average z-score across your active categories, relative to everyone in the comparison pool who played that day. FG% and FT% count makes above or below average on their attempts, so volume matters. Turnovers count against. Tap a player to see the z-score under each stat.</p>
     <p style="margin-top:8px"><b>Weekly weights</b> re-rank everyone for a weekly head-to-head. A z-score treats every category alike; over one week some swing far more than others, so a lead in them wins less often. Each z-score is multiplied by how much of it holds up over a week, measured on three seasons: assists 71%, rebounds and threes 68%, blocks 65%, points 60%, turnovers 58%, FT% 56%, FG% 55%, steals 44%. Steals specialists drop, steady scorers and passers rise. Z-score is the standard ranking most fantasy sites use. A single night's Value on the Box tab is never weighted.</p>
-    <p style="margin-top:8px"><b>Szn / 14 / 7 / 3G</b> beside each name are 9-cat ranks: per-game over the season and the last 14 and 7 days, and over his last 3 games played (a night he sat is skipped, so a rest day doesn't sink a regular). All are against a top-130 pool with your punts applied, rebuilt every morning through last night.</p>
-    <p style="margin-top:8px"><b>Movers.</b> A green L3 box means the last-3 rank is at least 40% better than the season rank (inside the top 130); red means at least 40% worse for someone inside 130 on the season. <b style="color:var(--ball)">▲n</b> after minutes means n more minutes a game over the last 3 than before them, usually the first sign of a new role. The Movers sort shows only flagged players.</p>
+    <p style="margin-top:8px"><b>1W / 2W / 1M / 2M / Szn</b> are 9-cat ranks, per game played, over the last week, 2 weeks, month, 2 months and the full season (the last 7, 14, 30 and 60 days). The same five are used everywhere on the site. All are against a top-130 pool with your punts applied, rebuilt every morning through last night.</p>
+    <p style="margin-top:8px"><b>Movers.</b> A green 1W box means the last week's rank (2+ games) is at least 40% better than the season rank (inside the top 130); red means at least 40% worse for someone inside 130 on the season. <b style="color:var(--ball)">▲n</b> after minutes means n more minutes a game over his last 3 games than before them, usually the first sign of a new role. The Movers sort shows only flagged players.</p>
     <p style="margin-top:8px"><b>Buy/Sell</b> asks whether a start is real by comparing this season's per-minute numbers with last season's. Tap the <b>i</b> on that tab for the full explanation.</p>
-    <p style="margin-top:8px"><b>Buzz</b> is Yahoo's most added and dropped players for the day across all Yahoo leagues, next to your Szn / 3G / Proj ranks. <b>Follow</b> or <b>Fade</b> comes only from those numbers and the minutes trend: a real minutes jump or an Proj inside 130 says follow; a season and Proj outside 130 with no new minutes says fade. For drops, <b>Panic</b> means the numbers say he's still worth a spot and <b>Agree</b> means the role really shrank. It knows nothing about news, so a <b>Check</b> (missed games) is worth a look.</p></div>
+    <p style="margin-top:8px"><b>Buzz</b> is Yahoo's most added and dropped players for the day across all Yahoo leagues, next to your 1W / Szn / Proj ranks. <b>Follow</b> or <b>Fade</b> comes only from those numbers and the minutes trend: a real minutes jump or an Proj inside 130 says follow; a season and Proj outside 130 with no new minutes says fade. For drops, <b>Panic</b> means the numbers say he's still worth a spot and <b>Agree</b> means the role really shrank. It knows nothing about news, so a <b>Check</b> (missed games) is worth a look.</p></div>
 </div>
 
 <div class="games gut boxv" id="games" role="group" aria-label="Games"></div>
@@ -1360,7 +1360,7 @@ button,a,input,select,textarea,label,summary,[role=button]{touch-action:manipula
         <button data-k="value" aria-pressed="true">Value</button><button data-k="min">Min</button><button data-k="usg">Usg</button><button data-k="movers" id="moversBtn" hidden>Movers</button><button id="teamBtn" aria-pressed="false" title="Group by team">Teams</button><button id="courtBtn" aria-pressed="false" title="Who's on the floor right now, game by game">On court</button>
       </div>
     </div>
-    <div class="rkh" id="rkh" hidden><span>Szn</span><span>14</span><span>7</span><span>3G</span></div>
+    <div class="rkh" id="rkh" hidden><span>1W</span><span>2W</span><span>1M</span><span>2M</span><span>Szn</span></div>
     <div class="cats" id="cats"></div>
   </div>
 </div>
@@ -1391,7 +1391,7 @@ button,a,input,select,textarea,label,summary,[role=button]{touch-action:manipula
       <div class="sorts"><div class="sort" id="bzDay" hidden><button data-k="t">Today</button><button data-k="y">Yday</button></div>
       <div class="sort" id="bzSort"><button data-k="adds">Adds</button><button data-k="drops">Drops</button></div></div>
     </div>
-    <div class="rkh r3"><span>Szn</span><span>3G</span><span>Proj</span></div>
+    <div class="rkh r3"><span>1W</span><span>Szn</span><span>Proj</span></div>
   </div>
 </div>
 <main class="gut bzv" id="bzList"></main>
@@ -1432,7 +1432,7 @@ button,a,input,select,textarea,label,summary,[role=button]{touch-action:manipula
     <div class="meta">
       <span id="rkStatus" class="num">Loading</span>
       <div class="sorts"><div class="sort" id="rkSz"><button data-k="pg">Per g</button><button data-k="tot">Total</button><button data-k="usg">Usage</button></div>
-      <div class="sort" id="rkWin"><button data-k="season">Szn</button><button data-k="d14">14D</button><button data-k="d7">7D</button><button data-k="g3">L3</button></div></div>
+      <div class="sort" id="rkWin"><button data-k="d7" title="Last week">1W</button><button data-k="d14" title="Last 2 weeks">2W</button><button data-k="d30" title="Last month">1M</button><button data-k="d60" title="Last 2 months">2M</button><button data-k="season" title="Full season">Szn</button></div></div>
     </div>
     <div class="meta lgrow" id="rkLgRow" hidden><span class="lgs"></span><div class="sort lgf"><button data-k="all">All</button><button data-k="avail">Available</button><button data-k="mine">Mine</button></div></div>
   </div>
@@ -1465,7 +1465,7 @@ const SCATS=CATS;
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},
   set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const S={date:null,events:[],players:[],game:"all",punt:new Set(store.get("punt",[])),
-  pool:+store.get("pool",10),roleWin:store.get("roleWin","season"),sort:"value",open:new Set(),timer:null,updated:null,err:null,zero:[],
+  pool:+store.get("pool",10),roleWin:"season",sort:"value",open:new Set(),timer:null,updated:null,err:null,zero:[],
   grp:(v=>v==="team"||v==="court"?v:"")(store.get("bxGrp",""))};
 // ---- My league (Yahoo), kept on this device only. league.html's bookmarklet reads the rosters
 // from Yahoo with the user's own login and opens the site with them in the URL hash (never sent to
@@ -1741,11 +1741,18 @@ function scoreValue(){
 
 // ---- multi-day ranks: data/rankings.json, built nightly by build-rankings.js. It stores
 // per-window z-scores rather than ranks so punts re-rank here exactly like tonight's Value.
-// g3 = his last 3 games played (within his team's last 10), per game played; a DNP is skipped.
-const WINS=[{k:"season",l:"Szn",n:"Season"},{k:"d14",l:"14",n:"L14"},{k:"d7",l:"7",n:"L7"},{k:"g3",l:"3G",n:"3G"}];
+// WINS = the site's one set of timeframes, in order (l: short label, t: tile, n: in words). Every
+// switch, rank ladder and table of actual numbers uses it. g3 (his last 3 games played, `w.g3` in the
+// JSON) isn't a timeframe: it's only the role-change signal (minutes and usage against before).
+const WINS=[{k:"d7",d:7,l:"1W",t:"Week",n:"Last week"},{k:"d14",d:14,l:"2W",t:"2 weeks",n:"Last 2 weeks"},{k:"d30",d:30,l:"1M",t:"Month",n:"Last month"},{k:"d60",d:60,l:"2M",t:"2 months",n:"Last 2 months"},{k:"season",d:0,l:"Szn",t:"Season",n:"Season"}];
+// a saved choice, mapped onto the set (older phones may hold "g3" or "l15")
+const winOf=(k,def="season")=>WINS.some(w=>w.k===k)?k:k==="g3"?"d7":k==="l15"?"d30":def;
+// games in a log (newest first) inside a window, by the same first day as the ranks
+const etD=x=>{const d=new Date(x);return isNaN(d)?"":new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York"}).format(d)};
+const winN=(L,w)=>{if(!w.d)return L.length;const W=R&&R.windows&&R.windows[w.k],f=W?W.from:dPlus(etToday(),-w.d);return L.filter(g=>etD(g.date)>=f).length};
 // League: 10 teams. TOP = starting spots (10 x 10), ROST = rostered players (10 x 13).
 const TOP=100,ROST=130;
-// Movers. Riser: 3G rank inside 130 and at least 40% better than season (and 20+ spots), so
+// Movers. Riser: last week's rank (2+ games) inside 130 and at least 40% better than season (and 20+ spots), so
 // #1 staying #1 isn't news and #300 -> #250 isn't either. Faller is the mirror, for anyone
 // inside 130 on the season. Minutes: last 3 up MINUP+ on the games before them and landing
 // at 24+, because the role change usually shows before the production does.
@@ -1755,7 +1762,7 @@ function rankWindows(){
   if(!R)return;
   const ks=actKs(),gw=gwOf(ks),ix=ks.map(k=>2+R.cats.indexOf(k)),wt=ks.map(k=>gw[k]);
   S.rk={};
-  for(const w of [...WINS,{k:"d30"}]){
+  for(const w of WINS){
     const v=[];
     for(const id in R.players){const a=R.players[id].w[w.k];
       if(a)v.push([id,ix.length?ix.reduce((s,i,j)=>s+wt[j]*a[i],0)/ix.length:0])}
@@ -1764,9 +1771,9 @@ function rankWindows(){
   }
   S.mv={};
   for(const id in R.players){const q=R.players[id],g=q.w.g3;if(!g||!q.w.season)continue;
-    const rs=S.rk.season[id],r3=S.rk.g3[id],mu=q.pm!=null?g[1]-q.pm:0;
-    const m={dv:Math.log(rs/r3),mu,hot:r3<=ROST&&r3<=rs*MOVE&&rs-r3>=20,
-      cold:rs<=ROST&&r3>=rs/MOVE&&r3-rs>=20,mup:mu>=MINUP&&g[1]>=24};
+    const rs=S.rk.season[id],w1=q.w.d7,r1=w1&&w1[0]>=2?S.rk.d7[id]:null,mu=q.pm!=null?g[1]-q.pm:0;
+    const m={dv:r1?Math.log(rs/r1):0,mu,hot:!!r1&&r1<=ROST&&r1<=rs*MOVE&&rs-r1>=20,
+      cold:!!r1&&rs<=ROST&&r1>=rs/MOVE&&r1-rs>=20,mup:mu>=MINUP&&g[1]>=24};
     if(m.hot||m.cold||m.mup)S.mv[id]=m}
 }
 fetch("data/rankings.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null)
@@ -1928,7 +1935,7 @@ function renderBxSide(){const el=$("bxSide");if(!el)return;if(!isDesk()||!S.play
       ${min?"":op.length?op.map(p=>row(p)).join("")+tot(op):`<div class="bse">None of theirs have played yet.</div>`}</section>`}
   el.innerHTML=h}
 // Card: name line (rank, name, team, minutes, Value), the big three beside the rank ladder
-// (Szn / 14 / 7 / last 3, labels attached), then the other six cats and any flags.
+// (WINS: 1W to season, labels attached), then the other six cats and any flags.
 const BIG=["pts","reb","ast"],SMALL=["tpm","stl","blk","to","fg","ft"];
 const CL={pts:"pts",reb:"reb",ast:"ast",tpm:"3pm",stl:"stl",blk:"blk",to:"to",fg:"fg",ft:"ft"};
 function zc(z,k){if(S.punt.has(k))return" off";return z>=1?" good":z<=-1?" bad":""}
@@ -1968,21 +1975,21 @@ const BXWIDE=true;   // one-column wide cards on desktop (false: two-column card
 function prowW(p){
   const own=ML?lgOf(p.eid):undefined,mine=ML&&own===String(ML.me),fa=ML&&own==null&&p.value>=.3;
   const c=(k,v,cls="")=>`<span class="ws ${cls}${hl(k,p)}">${v}</span>`;
-  const m=S.mv&&S.mv[p.eid],lad=WINS.map(w=>{const r=S.rk&&S.rk[w.k][p.eid];let cl=!r?"na":r<=TOP?"hi":r<=ROST?"":"lo";if(w.k==="g3"&&m)cl+=m.hot?" up":m.cold?" dn":"";return`<span class="wl ${cl}">${r||"–"}</span>`}).join("");
+  const m=S.mv&&S.mv[p.eid],lad=WINS.map(w=>{const r=S.rk&&S.rk[w.k][p.eid];let cl=!r?"na":r<=TOP?"hi":r<=ROST?"":"lo";if(w.k==="d7"&&m)cl+=m.hot?" up":m.cold?" dn":"";return`<span class="wl ${cl}">${r||"–"}</span>`}).join("");
   return`<article class="cd cw${mine?" mine":""}" data-id="${esc(p.id)}" tabindex="0" aria-label="${esc(p.name)}: open details">
     <span class="rk">${p.rank}</span>${mug(p,0)}
     <div class="w1"><b class="nm">${esc(p.name)}</b><span class="mt">${p.team} ${p.home?"vs":"@"} ${p.opp} · ${Math.round(p.min)}m${minUp(p)}${mine?`<i class="lgt">Mine</i>`:fa?`<i class="lgt fa">FA</i>`:""}</span></div>
     ${BIG.map(k=>c(k,p[k],"wb")).join("")}${["tpm","stl","blk","to"].map(k=>c(k,p[k])).join("")}${c("fg",`${p.fgm}/${p.fga}`,"wp")}${c("ft",`${p.ftm}/${p.fta}`,"wp")}
     ${lad}<div class="w5">${hashtags(p.eid)}</div><span class="vl ${vcls(p.value)}">${sgn(p.value)}</span></article>`}
 // The column labels, once, pinned above the wide cards (same grid as each card, so it all lines up).
-const prowWHead=()=>`<div class="cw cwh"><span></span><span></span><span class="w1">Player</span>${["PTS","REB","AST","3PM","STL","BLK","TO","FG","FT","SZN","14D","7D","L3"].map((l,i)=>`<span class="${i<3?"wb":i>=9?"wl":i>=7?"wp":""}">${l}</span>`).join("")}<span></span><span class="vl">Value</span></div>`;
+const prowWHead=()=>`<div class="cw cwh"><span></span><span></span><span class="w1">Player</span>${["PTS","REB","AST","3PM","STL","BLK","TO","FG","FT",...WINS.map(w=>w.l)].map((l,i)=>`<span class="${i<3?"wb":i>=9?"wl":i>=7?"wp":""}">${l}</span>`).join("")}<span></span><span class="vl">Value</span></div>`;
 function ladder(id){
   if(!R||!S.rk)return"";
   const m=S.mv[id];
   return`<div class="lad" aria-label="9-cat ranks">${WINS.map(w=>{const r=S.rk[w.k][id];
     let cl=!r?"na":r<=TOP?"hi":r<=ROST?"":"lo";
-    if(w.k==="g3"&&m)cl+=m.hot?" up":m.cold?" dn":"";
-    return`<span class="${cl}"><i>${{season:"SZN",d14:"14D",d7:"7D",g3:"L3"}[w.k]}</i><b>${r||"–"}</b></span>`}).join("")}</div>`;
+    if(w.k==="d7"&&m)cl+=m.hot?" up":m.cold?" dn":"";
+    return`<span class="${cl}"><i>${w.l.toUpperCase()}</i><b>${r||"–"}</b></span>`}).join("")}</div>`;
 }
 // Flags in the style of hashtags: the things worth acting on, in the accent color.
 function hashtags(id){
@@ -2128,31 +2135,31 @@ function renderBS(){
 // running hot = enjoy it but don't count on it, slumping = hold, steady). Waivers: free agents
 // Proj puts inside 170 or whose role just grew, best Proj first, each marked real or luck.
 function lgBsRow(id,chip,cls,why){
-  const q=G.players[id]||{n:id,t:""},B=S.bs,now=B.now[id],x=B.x[id],r3=S.rk&&S.rk.g3&&S.rk.g3[id];
+  const q=G.players[id]||{n:id,t:""},B=S.bs,now=B.now[id],x=B.x[id],r1w=S.rk&&S.rk.d7&&S.rk.d7[id];
   const tr=BO&&BO.players[id]&&BO.players[id].trig;
   const tags=[wvTag(id,1),chip?`<span class="bt ${cls}">${chip}</span>`:"",typeof ijTag==="function"?ijTag(id):"",tr?`<span class="bt">${tr.bigjump?"Spike":"Role up"}</span>`:"",rkTagQ(q)].join("");
   return`<article class="cd bo2 lb" data-id="${esc(id)}" tabindex="0" aria-label="${esc(q.n)}: open details">
     <div class="bo2r lbr"><span class="b2n">${hs(id)}<span class="b2t"><b class="nm">${esc(q.n)}</b><i>${esc(q.t)}${tags}</i></span></span>
-      <span class="b2c">${now?"#"+now:"–"}</span><span class="b2c">${r3?"#"+r3:"–"}</span><span class="b2p ${cls==="good"||cls==="bad"?cls:""}">${hasPj(q)?"#"+x:"–"}</span></div>
+      <span class="b2c">${r1w?"#"+r1w:"–"}</span><span class="b2c">${now?"#"+now:"–"}</span><span class="b2p ${cls==="good"||cls==="bad"?cls:""}">${hasPj(q)?"#"+x:"–"}</span></div>
     ${why?`<div class="lbw">${why}</div>`:""}</article>`}
 // Desktop Roster / Waivers rows in the Box look: headshot, name over team and tags, the reason on a
-// third line, Now / Last 3 / Proj, then his Proj per-game line (colored only at |z| >= 1).
+// third line, 1W / Szn / Proj, then his Proj per-game line (colored only at |z| >= 1).
 function lgBsRowW(id,chip,cls,why){
-  const q=G.players[id]||{n:id,t:""},B=S.bs,now=B.now[id],x=B.x[id],r3=S.rk&&S.rk.g3&&S.rk.g3[id],tr=BO&&BO.players[id]&&BO.players[id].trig;
+  const q=G.players[id]||{n:id,t:""},B=S.bs,now=B.now[id],x=B.x[id],r1w=S.rk&&S.rk.d7&&S.rk.d7[id],tr=BO&&BO.players[id]&&BO.players[id].trig;
   const tags=[wvTag(id,1),chip?`<span class="bt ${cls}">${chip}</span>`:"",ijTag(id),tr?`<span class="bt">${tr.bigjump?"Spike":"Role up"}</span>`:"",rkTagQ(q)].join("");
   const l=q.xp?xpLine(q):null,z=q.x?zx(q):{},zc=k=>S.punt.has(k)?" off":z[k]>=1?" good":z[k]<=-1?" bad":"";
   const val=k=>!l?"–":k==="fg"?pctT(l.fgm,l.fga):k==="ft"?pctT(l.ftm,l.fta):f1(l[k]),tier=r=>!r?"na":r<=TOP?"hi":r<=ROST?"":"lo";
   return`<article class="dw lbd dtr" data-id="${esc(id)}" tabindex="0" aria-label="${esc(q.n)}: open details">${mug({eid:id},0)}
     <div class="w1"><b class="nm">${esc(q.n)}</b><span class="mt">${esc(q.t)}${tags}</span>${why?`<span class="wy" title="${esc(String(why).replace(/<[^>]+>/g,""))}">${why}</span>`:""}</div>
-    <span class="wl ${tier(now)}">${now?"#"+now:"–"}</span><span class="wl ${tier(r3)}">${r3?"#"+r3:"–"}</span><span class="ws wpj ${cls==="good"||cls==="bad"?cls:""}">${hasPj(q)?"#"+x:"–"}</span>
+    <span class="wl ${tier(r1w)}">${r1w?"#"+r1w:"–"}</span><span class="wl ${tier(now)}">${now?"#"+now:"–"}</span><span class="ws wpj ${cls==="good"||cls==="bad"?cls:""}">${hasPj(q)?"#"+x:"–"}</span>
     ${DCOLS.map(k=>`<span class="ws ${BIG.includes(k)?"wb":k==="fg"||k==="ft"?"wp":""}${zc(k)}">${val(k)}</span>`).join("")}</article>`}
-const lgBsHeadW=(t,sub)=>`<div class="pjh">${t}${sub?` <span>${sub}</span>`:""}</div><div class="dw lbd dwh"><span></span><span class="w1">Player</span><span class="wl">Now</span><span class="wl">Last 3</span><span class="ws">Proj</span>${DCOLS.map(k=>`<span class="${BIG.includes(k)?"wb":k==="fg"||k==="ft"?"wp":""}">${CL[k].toUpperCase()}</span>`).join("")}</div>`;
+const lgBsHeadW=(t,sub)=>`<div class="pjh">${t}${sub?` <span>${sub}</span>`:""}</div><div class="dw lbd dwh"><span></span><span class="w1">Player</span><span class="wl">1W</span><span class="wl">Szn</span><span class="ws">Proj</span>${DCOLS.map(k=>`<span class="${BIG.includes(k)?"wb":k==="fg"||k==="ft"?"wp":""}">${CL[k].toUpperCase()}</span>`).join("")}</div>`;
 // The side column on desktop: Roster shows who you could add, Waivers who you could drop.
 function lgRail(kind){const B=S.bs,me=String(ML.me),nm=n=>n.replace(/^(\S)\S*\s/,"$1. ");
   const ids=Object.keys(G.players).filter(id=>kind==="add"?lgOf(id)==null&&hasPj(G.players[id])&&!ijOut(ijOf(id)):lgOf(id)===me&&hasPj(G.players[id])).sort((a,b)=>kind==="add"?B.x[a]-B.x[b]:B.x[b]-B.x[a]).slice(0,10);
   const row=id=>{const q=G.players[id],v=pjVal(zx(q));return`<div class="bsr" data-id="${esc(id)}"><b>${esc(nm(q.n))}${kind==="add"?wvTag(id):""}</b><span class="t">${esc(q.t)}</span><span class="l">Proj #${B.x[id]}</span><span class="v ${vcls(v)}">${sgn(v)}</span></div>`};
   return`<aside class="dws"><section class="bsb"><div class="bsh"><b>${kind==="add"?"Best pickups":"Your drop candidates"}</b><span>${kind==="add"?"free agents by Proj":"your lowest Proj"}</span></div>${ids.map(row).join("")||`<div class="bse">None.</div>`}</section>${kind==="drop"?wvOrder():""}</aside>`}
-function lgBsHead(t,sub){return`<div class="pjh">${t}${sub?` <span>${sub}</span>`:""}</div><div class="bo2r lbr bo2h"><span>Player</span><span>Now</span><span>Last 3</span><span>Proj</span></div>`}
+function lgBsHead(t,sub){return`<div class="pjh">${t}${sub?` <span>${sub}</span>`:""}</div><div class="bo2r lbr bo2h"><span>Player</span><span>1W</span><span>Szn</span><span>Proj</span></div>`}
 const firstSent=h=>{const m=String(h).replace(/^<p class="bsn">|<\/p>$/g,"").match(/^.*?[.;](?=\s|$)/);return m?m[0].replace(/;$/,"."):""};
 function renderLgBS(st){
   $("bsSort").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===st));
@@ -2171,11 +2178,11 @@ function renderLgBS(st){
     const by=a=>a.sort((p,q)=>B.x[p[0]]-B.x[q[0]]);
     $("bsStatus").textContent=`${mine.length} players`;
     const D=isDesk(),sec=(t,sub,a)=>a.length?(D?lgBsHeadW:lgBsHead)(t,sub)+by(a).map(r=>(D?lgBsRowW:lgBsRow)(...r)).join(""):"";
-    if(D){$("bsList").innerHTML=`<div class="lbdw"><p class="bzcap">Your roster, by what to do. <b>Now</b> = season rank, <b>Last 3</b> = his last 3 games played, <b>Proj</b> = where the numbers say he's headed (minutes stay, shooting and per-minute luck drift back); the line is his Proj per game.</p><div class="dwx"><div class="dwm">`
+    if(D){$("bsList").innerHTML=`<div class="lbdw"><p class="bzcap">Your roster, by what to do. <b>1W</b> = his rank over the last week, <b>Szn</b> = season rank, <b>Proj</b> = where the numbers say he's headed (minutes stay, shooting and per-minute luck drift back); the line is his Proj per game.</p><div class="dwx"><div class="dwm">`
       +sec("Injured","Out on the injury report: ranked on the games he played",grp.inj)+sec("On the bubble","Proj outside "+ROST+": drop, or watch if the role is growing",grp.drop)
       +sec("Running hot","Enjoy it, don't count on it",grp.hot)+sec("Slumping","Hold: the numbers say he comes back",grp.slump)+sec("Steady","Ranked about where he should be",grp.steady)
       +`</div>${lgRail("add")}</div></div>`;return}
-    $("bsList").innerHTML=`<div class="bo2w"><p class="bzcap">Your roster, by what to do. <b>Now</b> = season rank, <b>Last 3</b> = his last 3 games played, <b>Proj</b> = where the numbers say he's headed (minutes stay, shooting and per-minute luck drift back).</p>`
+    $("bsList").innerHTML=`<div class="bo2w"><p class="bzcap">Your roster, by what to do. <b>1W</b> = his rank over the last week, <b>Szn</b> = season rank, <b>Proj</b> = where the numbers say he's headed (minutes stay, shooting and per-minute luck drift back).</p>`
       +`<div class="lbcols"><div>`+sec("Injured","Out on the injury report: ranked on the games he played",grp.inj)
       +sec("On the bubble","Proj outside "+ROST+": drop, or watch if the role is growing",grp.drop)
       +sec("Running hot","Enjoy it, don't count on it",grp.hot)
@@ -2192,8 +2199,8 @@ function renderLgBS(st){
   $("bsStatus").textContent=`${fa.length} available${known?` · ${nW} on waivers`:""}`;
   // a waiver player's reason leads with the claim deadline
   const wy=(id,why)=>{const v=wvOf(id);return v&&v.w?`<b>Claim by ${v.d?wvDay(v.d):"his waiver date"}</b>, or add him after he clears. ${why}`:why};
-  const wRow=id=>{const v=B.v[id],q=G.players[id],x=B.x[id],r3=S.rk&&S.rk.g3&&S.rk.g3[id],why=firstSent(bsBlurb(q,v));
-    const [c,k]=v==="buy"?["Undervalued","good"]:v==="sell"?["Fluke","bad"]:r3&&r3<=ROST&&x<=ROST?["Real","good"]:["",""];return[id,c,k,wy(id,why)]};
+  const wRow=id=>{const v=B.v[id],q=G.players[id],x=B.x[id],r1w=S.rk&&S.rk.d7&&S.rk.d7[id],why=firstSent(bsBlurb(q,v));
+    const [c,k]=v==="buy"?["Undervalued","good"]:v==="sell"?["Fluke","bad"]:r1w&&r1w<=ROST&&x<=ROST?["Real","good"]:["",""];return[id,c,k,wy(id,why)]};
   const hRow=id=>[id,B.x[id]<=ROST?"Stash":"",B.x[id]<=ROST?"good":"",wy(id,injWhy(id))];
   const none=`<div class="empty">${wf==="w"?"Nobody worth a look is on waivers right now.":"No one in this list."}</div>`;
   const cap=`<p class="bzcap">FA = add any time · W = on waivers, claim by the day shown. Free agents and players on waivers in your league, best <b>Proj</b> first: Proj inside 170, or a role that just grew. <b>FA</b> = free agent: add him any time, first come. <b>W</b> = on waivers until the day shown: put in a claim (claims run in waiver order the morning he clears${(ML.cfg&&ML.cfg.wv&&ML.cfg.wv.type==="R")||!(ML.cfg&&ML.cfg.wv&&ML.cfg.wv.faab)?"; one that lands sends you to the back of the order":""}), or keep your priority and add him as a free agent once he clears, but then any team that claimed him, even one behind you in the order, gets him first, and after that it's first come. <b>Real</b> = Proj backs the hot start, <b>Fluke</b> = it's mostly shooting luck, <b>Undervalued</b> = his rank is hiding a better player.${isDesk()?" The line is his Proj per game.":""}</p>`;
@@ -2457,7 +2464,7 @@ function boScore(id,p){
 const BO_MIN_N=50,BO_FLOOR=50;
 function boRow(o){
   const q=G.players[o.id]||{n:o.id,t:""},p=o.p,t=p.trig,x=S.bs&&S.bs.x[o.id];
-  const rn=w=>S.rk&&S.rk[w]&&S.rk[w][o.id]||null,rs=rn("season")||p.r,r3=rn("g3");
+  const rn=w=>S.rk&&S.rk[w]&&S.rk[w][o.id]||null;
   // season -> last 3 in one cell; the last-3 number green when it moved up a real amount, red when down
   const cell=(a,z,up,dn)=>`<span class="b2c">${a==null?"–":a}<s>→</s><b class="${up?"up":dn?"dn":""}">${z==null?"–":z}</b></span>`;
   const du=t.u3!=null&&p.usg!=null?t.u3-p.usg:0;
@@ -2471,14 +2478,14 @@ function boRow(o){
   // a 10+ minute spike held up about half as often as other role changes (study-signs.js, five seasons)
   const bj=BOR&&BOR.trigger&&BOR.trigger[o.s.tier]&&BOR.trigger[o.s.tier].signs.bigjump,bjr=bj&&bj[0]>=15?Math.round(100*bj[1]/bj[0]):null;
   const tags=[t.kind==="start"?`<span class="bt">Starter</span>`:"",t.bigjump?`<span class="bt cau" title="10+ more minutes a game: in past seasons ${bjr!=null?bjr+"% of these":"few of these"} were top-${ROST} over their next 20 games, about half the usual rate. Usually an injury fill-in.">Spike</span>`:"",(q&&q.rk&&!q.b?`<span class="bt" title="Rookie estimate: no NBA history, so Proj leans on the average rookie at his position">R</span>`:""),typeof lgTagFA==="function"?lgTagFA(o.id):""].join("");
-  // rank in each window, oldest to newest: Szn, 30D, 14D, 7D, L3 (green inside 100, plain to 130, dim beyond)
-  const tier=r=>!r?"na":r<=TOP?"hi":r<=ROST?"":"lo",wr=[["season","Szn"],["d30","30D"],["d14","14D"],["d7","7D"],["g3","L3"]].map(([k,l])=>[l,rn(k)]);
+  // rank in each window (WINS; green inside 100, plain to 130, dim beyond)
+  const tier=r=>!r?"na":r<=TOP?"hi":r<=ROST?"":"lo",wr=WINS.map(w=>[w.l,rn(w.k)]);
   const minC=cell(Math.round(p.mpg),Math.round(t.m3),t.m3-p.mpg>=4,t.m3-p.mpg<=-4),usgC=cell(p.usg!=null?Math.round(p.usg):null,t.u3!=null?Math.round(t.u3):null,du>=3,du<=-3);
   // the note icon rides on the name line, so a row with several tags (Starter, Spike, Rookie...) keeps its shape
   const head=`<span class="b2n">${hs(o.id)}<span class="b2t"><span class="b2nl"><b class="nm">${esc(q.n)}</b>${note}</span><i>${esc(q.t)}${tags}</i></span></span>`;
   if(isDesk()){
-    // the last-3 per-game line (his last 3 games played), the same window as the trigger
-    const rq=R&&R.players[o.id],lv=rq&&rq.l&&rq.l.g3,l={};if(lv)R.lf.forEach((k,i)=>l[k]=lv[i]);
+    // his per-game line over the last week
+    const rq=R&&R.players[o.id],lv=rq&&rq.l&&rq.l.d7,l={};if(lv)R.lf.forEach((k,i)=>l[k]=lv[i]);
     const f1=v=>v==null||!lv?"–":v.toFixed(1),pc=(m,a)=>lv&&a>0?(m>=a?"1.000":(m/a).toFixed(3).slice(1)):"–";
     const since=p.since&&p.since.trig?fmtDate(p.since.trig).replace(/^\w+, /,""):"";
     return`<article class="cd bo2 bo3" data-id="${esc(o.id)}" tabindex="0" aria-label="${esc(q.n)}: open details">
@@ -2487,7 +2494,7 @@ function boRow(o){
         ${["pts","reb","ast","tpm","stl","blk","to"].map(k=>`<span class="b3s">${f1(l[k])}</span>`).join("")}<span class="b3s">${pc(l.fgm,l.fga)}</span><span class="b3s">${pc(l.ftm,l.fta)}</span><span class="b3d">${esc(since)}</span></div></article>`}
   return`<article class="cd bo2" data-id="${esc(o.id)}" tabindex="0" aria-label="${esc(q.n)}: open details">
     <div class="bo2r">${head}${minC}${usgC}<span class="b2p">${x?"#"+x:"–"}</span></div>
-    <div class="b2rk">${wr.map(([l,r])=>`<span class="${tier(r)}"><i>${l}</i> ${r||"–"}</span>`).join('<s>›</s>')}</div></article>`}
+    <div class="b2rk">${wr.map(([l,r])=>`<span class="${tier(r)}"><i>${l}</i> ${r||"–"}</span>`).join('<s>·</s>')}</div></article>`}
 function renderBO(){
   $("bsSort").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k==="bo"));
   if(!BO||!BOR){$("bsList").innerHTML=`<div class="empty">${BO===null&&BOR===null?"Loading…":"Role changes arrive with the next rankings build."}</div>`;$("bsStatus").textContent="";return}
@@ -2496,8 +2503,8 @@ function renderBO(){
   const T=BOR.trigger||{},pc=t=>T[t]?Math.round(100*T[t].hits/T[t].cases):null,one=v=>v?`about 1 in ${Math.max(2,Math.round(100/v))}`:"";
   $("bsStatus").textContent=`${rows.length} rising`;
   $("bsAsOf").textContent=`Thru ${fmtDate(BO.asOf).replace(/^\w+, /,"")}`;
-  $("bsList").innerHTML=`<p class="bzcap">Players outside the top ${BO_FLOOR} whose role just grew: 6+ more minutes a game over the last 3 (to 22+), moved into the starting five, or 5+ points more usage with 3+ more minutes (to 24+). On desktop, <b>Szn · 30D · 14D · 7D · L3</b> = his 9-cat rank in each window (green inside 100), then Proj, then his <b>last 3 games</b> played, per game, and the day the role change started. Sorted by <b>Proj</b>, which already counts the new minutes. Min, Usg% and Rank read <b>season → last 3 games</b>. <b>Spike</b> = 10+ more minutes, which held up about half as often (mostly injury fill-ins). In past seasons, of players in this spot, ${pc("top80")}% from #${BO_FLOOR+1}–80, ${pc("fringe")}% from #81–${ROST} and ${pc("deep")}% from outside ${ROST} were top-${ROST} over their next 20 games (${one(pc("deep"))} for the deep ones): most role bumps fade, so check why the minutes came.</p>`
-    +(rows.length?(isDesk()?(`<div class="bo2w bo3w"><div class="bo3r bo3h"><span>Player</span><span>Min</span><span>Usg%</span><span>Szn</span><span>30D</span><span>14D</span><span>7D</span><span>L3</span><span>Proj</span><span>PTS</span><span>REB</span><span>AST</span><span>3PM</span><span>STL</span><span>BLK</span><span>TO</span><span>FG%</span><span>FT%</span><span>Since</span></div>${rows.map(boRow).join("")}</div>`)
+  $("bsList").innerHTML=`<p class="bzcap">Players outside the top ${BO_FLOOR} whose role just grew: 6+ more minutes a game over the last 3 (to 22+), moved into the starting five, or 5+ points more usage with 3+ more minutes (to 24+). On desktop, <b>1W · 2W · 1M · 2M · Szn</b> = his 9-cat rank in each window (green inside 100), then Proj, then his <b>last week</b> per game, and the day the role change started. Sorted by <b>Proj</b>, which already counts the new minutes. Min and Usg% read <b>season → last 3 games</b>, the games that set off the signal. <b>Spike</b> = 10+ more minutes, which held up about half as often (mostly injury fill-ins). In past seasons, of players in this spot, ${pc("top80")}% from #${BO_FLOOR+1}–80, ${pc("fringe")}% from #81–${ROST} and ${pc("deep")}% from outside ${ROST} were top-${ROST} over their next 20 games (${one(pc("deep"))} for the deep ones): most role bumps fade, so check why the minutes came.</p>`
+    +(rows.length?(isDesk()?(`<div class="bo2w bo3w"><div class="bo3r bo3h"><span>Player</span><span>Min</span><span>Usg%</span>${WINS.map(w=>`<span>${w.l}</span>`).join("")}<span>Proj</span><span>PTS</span><span>REB</span><span>AST</span><span>3PM</span><span>STL</span><span>BLK</span><span>TO</span><span>FG%</span><span>FT%</span><span>Since</span></div>${rows.map(boRow).join("")}</div>`)
       :`<div class="bo2w"><div class="bo2r bo2h"><span>Player</span><span>Min</span><span>Usg%</span><span>Proj</span></div>${rows.map(boRow).join("")}</div>`):`<div class="empty">No one outside the top ${BO_FLOOR} has a growing role right now.</div>`);
 }
 // The two biggest changes from last season, labeled with what they mean: minutes and usage
@@ -2768,8 +2775,8 @@ function analyst(id,tn){
       s.push(Math.abs(g)<.25?`The projected line (#${x}) sits close to the current rank (#${now}), so the start looks real.`
         :`The projected line grades out ${g>0?"better":"worse"} (#${x}) than the current rank (#${now}).`)}
   }
-  if(mv&&(mv.hot||mv.cold)&&rq&&rq.w.g3)
-    s.push(`Trending ${mv.hot?"up":"down"}: #${S.rk.g3[id]} over his last 3 games against #${now} on the season.`);
+  if(mv&&(mv.hot||mv.cold)&&rq)
+    s.push(`Trending ${mv.hot?"up":"down"}: #${S.rk.d7[id]} over the last week against #${now} on the season.`);
   // Category profile, and a punt build it suits.
   const zs=act.map(k=>({k,z:q.now[zi(k)]})),str=zs.filter(o=>o.z>=.75).sort((a,c)=>c.z-a.z).slice(0,3),
     weak=zs.filter(o=>o.z<=-.75).sort((a,c)=>a.z-c.z).slice(0,2);
@@ -2824,7 +2831,7 @@ function analyst(id,tn){
   else if(hold&&rostered){tag="Hold";
     lead=`Hold for now: ${nm} profiles around #${ref}, ${ref<=ROST+20?"just outside":"outside"} 10-team value, but ${hold}. Give it a few more games before dropping.`}
   else if(mv&&(mv.hot||mv.mup)||upR&&upR<=TOP){tag="Watch";
-    lead=`Watch: not a 10-team hold yet${deepText(ref)}, but ${mv&&mv.mup?"the minutes are climbing":mv&&mv.hot?"the last 3 games are trending up":"the per-minute numbers would play with more minutes"}.`}
+    lead=`Watch: not a 10-team hold yet${deepText(ref)}, but ${mv&&mv.mup?"the minutes are climbing":mv&&mv.hot?"the last week is trending up":"the per-minute numbers would play with more minutes"}.`}
   else if(rostered){tag="Drop";cls="bad";
     lead=`Drop in 10-team leagues: ${nm} profiles as #${ref}${ly&&ly<=ROST?`, well off ${lyT}'s #${ly}`:""}${deepText(ref)}${dropWhy?`, and ${dropWhy}`:""}.`}
   else{tag="Pass";cls="dim";lead=`Pass in 10-team leagues: ${nm} profiles as #${ref}${deepText(ref)}.`}
@@ -2858,24 +2865,24 @@ function bzId(row){
 // Missing 2 of the last 3 = Check, since this can't see injury news.
 function bzRead(id,drop){
   const rq=R&&R.players[id];if(!rq||!S.rk)return{t:"",c:"dim",why:"not in my ranks yet"};
-  const g=rq.w.g3,rs=S.rk.season[id],r3=g?S.rk.g3[id]:0,q=G&&G.players[id],B=S.bs;
+  const g=rq.w.g3,rs=S.rk.season[id],r1w=S.rk.d7[id]||0,q=G&&G.players[id],B=S.bs;
   const x=hasPj(q)&&B?B.x[id]:0,v=B&&B.v[id],miss=g?rq.m3||0:3,mu=g&&rq.pm!=null?g[1]-rq.pm:0;
   const outs=rs>ROST&&(!x||x>ROST);
   if(miss>=2)return{t:"Check",c:"dim",why:`missed ${miss} of last 3: check news`};
   if(!drop){
-    if(mu>=MINUP&&g[1]>=24)return{t:"Follow",c:"buy",why:`+${Math.round(mu)} min over the last 3${r3>ROST?` (#${r3} in them)`:""}`};
+    if(mu>=MINUP&&g[1]>=24)return{t:"Follow",c:"buy",why:`+${Math.round(mu)} min over the last 3${r1w>ROST?` (#${r1w} on the week)`:""}`};
     if(x&&x<=ROST)return{t:"Follow",c:"buy",why:v==="sell"?`rosterable, but expect cooling toward Proj #${x}`
       :`Proj #${x}${rs>ROST?`, ahead of his #${rs} rank`:""}`};
     if(v==="sell")return{t:"Fade",c:"sell",why:`Proj #${x}: hot shooting, not role`};
-    if(r3&&r3<=ROST&&mu>=3)return{t:"Follow",c:"buy",why:`#${r3} over the last 3 on more minutes`};
+    if(r1w&&r1w<=ROST&&mu>=3)return{t:"Follow",c:"buy",why:`#${r1w} over the last week on more minutes`};
     if(outs)return{t:"Fade",c:"sell",why:`#${rs} season${x?`, Proj #${x}`:""}, no new minutes`};
-    return{t:"Watch",c:"dim",why:r3?`#${r3} over the last 3`:""};
+    return{t:"Watch",c:"dim",why:r1w?`#${r1w} over the last week`:""};
   }
   if(mu<=-5)return{t:"Agree",c:"sell",why:`${Math.round(mu)} min over the last 3`};
   if(mu>=MINUP&&g[1]>=24)return{t:"Panic",c:"buy",why:`+${Math.round(mu)} min over the last 3: the role is growing`};
   if(v==="buy"||(x&&x<=ROST&&mu>-4))return{t:"Panic",c:"buy",why:`Proj #${x}, minutes steady: hold or grab`};
   if(outs)return{t:"Agree",c:"sell",why:`#${rs} season${x?`, Proj #${x}`:""}`};
-  return{t:"Watch",c:"dim",why:r3?`#${r3} over the last 3`:""};
+  return{t:"Watch",c:"dim",why:r1w?`#${r1w} over the last week`:""};
 }
 const fmtN=n=>Number(n).toLocaleString("en-US");
 function bzRow(r,drop=S.bzSort==="drops"){
@@ -2885,7 +2892,7 @@ function bzRow(r,drop=S.bzSort==="drops"){
   const mu=g&&rq.pm!=null?Math.round(g[1]-rq.pm):0;
   const tc={buy:"good",sell:"bad",dim:"dim"}[rd.c]||"ok";
   const mins=g?`<span class="bg ${mu>=3?"up":mu<=-3?"dn":""}"><b>${mu>=3?"▲"+mu:mu<=-3?"▼"+(-mu):Math.round(g[1])}</b><i>${mu>=3||mu<=-3?"min":"min"}</i></span>`:"";
-  const ctx=id&&S.rk?`<div class="bzx">Szn <b>#${S.rk.season[id]||"–"}</b> · last 3 <b>#${g?S.rk.g3[id]:"–"}</b>${hasPj(q)&&B?` · proj <b>#${B.x[id]}</b>${q.b?"":" (rookie est.)"}`:""}</div>`:"";
+  const ctx=id&&S.rk?`<div class="bzx">1W <b>#${S.rk.d7[id]||"–"}</b> · Szn <b>#${S.rk.season[id]||"–"}</b>${hasPj(q)&&B?` · proj <b>#${B.x[id]}</b>${q.b?"":" (rookie est.)"}`:""}</div>`:"";
   return`<article class="cd" ${id?`data-id="${esc(id)}" tabindex="0"`:""} aria-label="${esc(r.name)}">
     ${mug({eid:id})}
     <div class="body">
@@ -2898,18 +2905,18 @@ function bzRow(r,drop=S.bzSort==="drops"){
 }
 // Desktop Buzz rows in the Box look: headshot, name over a meta line (team, position, the read's
 // reason), adds or drops big, then % rostered, minutes over the last 3 (▲/▼ when they moved), his
-// Szn / L3 / Proj ranks and the call (Follow / Fade, Panic / Agree).
+// 1W / Szn / Proj ranks and the call (Follow / Fade, Panic / Agree).
 function bzRowW(r,drop){
   const id=bzId(r),rq=id&&R.players[id],g=rq&&rq.w.g3,q=id&&G&&G.players[id],B=S.bs;
   const rd=id?bzRead(id,drop):{t:"",c:"dim",why:"Not in my ranks yet."},tc={buy:"good",sell:"bad",dim:"dim"}[rd.c]||"";
   const mu=g&&rq.pm!=null?Math.round(g[1]-rq.pm):0,tier=r=>!r?"na":r<=TOP?"hi":r<=ROST?"":"lo";
-  const rk=r=>`<span class="wl ${tier(r)}">${r||"–"}</span>`,sz=id&&S.rk&&S.rk.season[id],l3=id&&S.rk&&g&&S.rk.g3[id],pj=id&&hasPj(q)&&B?B.x[id]:null;
+  const rk=r=>`<span class="wl ${tier(r)}">${r||"–"}</span>`,sz=id&&S.rk&&S.rk.season[id],w1=id&&S.rk&&S.rk.d7[id],pj=id&&hasPj(q)&&B?B.x[id]:null;
   return`<article class="bzw2 dtr" ${id?`data-id="${esc(id)}" tabindex="0"`:""} aria-label="${esc(r.name)}">${mug({eid:id},0)}
     <div class="w1"><b class="nm">${esc(r.name)}</b><span class="mt">${esc(r.team)} · ${esc(r.pos)}${lgTagFA(id)}${rd.why?` · ${esc(rd.why)}`:""}</span></div>
     <span class="ws wb">${drop?"−"+fmtN(r.drops):"+"+fmtN(r.adds)}</span><span class="ws">${r.ros}%</span>
     <span class="ws ${mu>=3?"good":mu<=-3?"bad":""}">${g?(mu>=3?"▲"+mu:mu<=-3?"▼"+(-mu):Math.round(g[1])):"–"}</span>
-    ${rk(sz)}${rk(l3)}${rk(pj)}<span class="vt ${tc}">${rd.t}</span></article>`}
-const bzHeadW=drop=>`<div class="bzw2 bzwh"><span></span><span class="w1">Player</span><span class="ws">${drop?"Drops":"Adds"}</span><span class="ws">Rost</span><span class="ws">Min</span><span class="wl">Szn</span><span class="wl">L3</span><span class="wl">Proj</span><span class="vt">Call</span></div>`;
+    ${rk(w1)}${rk(sz)}${rk(pj)}<span class="vt ${tc}">${rd.t}</span></article>`}
+const bzHeadW=drop=>`<div class="bzw2 bzwh"><span></span><span class="w1">Player</span><span class="ws">${drop?"Drops":"Adds"}</span><span class="ws">Rost</span><span class="ws">Min</span><span class="wl">1W</span><span class="wl">Szn</span><span class="wl">Proj</span><span class="vt">Call</span></div>`;
 function renderBZ(){
   if(!BZ)return;
   const D=bzDay(),part=D===BZ.today,drop=S.bzSort==="drops",rows=drop?D.dropped:D.added;
@@ -4202,12 +4209,10 @@ Promise.all(["data/schedule.json","data/props.json","data/injuries.json"].map(u=
 
 // ---- Ranks tab: what actually happened, per window (rankings.json: z-scores w[window] and
 // the per-game line l[window]). Per g ranks how well a player played; Total = per-game value x
-// games played, so missed games count. L3 is his last 3 games played (a DNP is skipped); it
-// has no Total. Same cards, punts and pool as everywhere.
-S.rkWin=store.get("rkWin","season");S.rkSz=store.get("rkSz","pg");
+// games played, so missed games count. Windows: WINS. Same cards, punts and pool as everywhere.
+S.rkWin=winOf(store.get("rkWin","season"));S.rkSz=store.get("rkSz","pg");
 function renderRK(){
   $("rkWin").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===S.rkWin));
-  $("rkSz").querySelector('[data-k="tot"]').hidden=S.rkWin==="g3";
   $("rkSz").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===S.rkSz));
   if(!R)return;
   if(document.body.dataset.page==="efb")return renderEFB();
@@ -4215,7 +4220,7 @@ function renderRK(){
   if(S.rkSz==="usg")return renderUS();
   $("rkAsOf").textContent=`Thru ${fmtDate(R.asOf).replace(/^\w+, /,"")}`;
   if(!R.lf){$("rkList").innerHTML=`<div class="empty">Stat lines arrive with the next rankings build.</div>`;$("rkStatus").textContent="";return}
-  const w=S.rkWin,tot=S.rkSz==="tot"&&w!=="g3",W=R.windows[w]||{},sh=d=>d?fmtDate(d).replace(/^\w+, /,""):"";
+  const w=S.rkWin,tot=S.rkSz==="tot",W=R.windows[w]||{},sh=d=>d?fmtDate(d).replace(/^\w+, /,""):"";
   $("rkAsOf").textContent=`Thru ${sh(R.asOf)}`;
   const rows=[];
   for(const[id,q]of Object.entries(R.players)){const a=q.w[w],lv=q.l&&q.l[w];if(!a||!lv)continue;
@@ -4223,10 +4228,9 @@ function renderRK(){
     rows.push({id,q,l,min:a[1],v:tot?val0(z,W.zp)*a[0]:pv,foot:ijNote(id),sdl:a[0]+"g",z,ctx:`<b>${a[0]}</b> g`,
       side:`<div class="pjside"><b>${a[0]}</b><i>games</i></div>`})}
   rows.sort((a,b)=>b.v-a.v);rows.forEach((o,i)=>o.rank=i+1);const top=lgFilter(rows).slice(0,250);paintLg();
-  const span=w==="season"?"this season":w==="g3"?"each player's last 3 games played":`${sh(W.from)}–${sh(W.to)}`;
+  const span=w==="season"?"this season":`${sh(W.from)}–${sh(W.to)}`;
   $("rkStatus").textContent=`${rows.length} · ${tot?"total":"per game"}`;
-  $("rkList").innerHTML=`<p class="bzcap">Actual 9-cat value, ${span}. ${w==="g3"?"Per game played: a night he sat is skipped, not a zero."
-    :tot?"<b>Total</b>: per-game value × games played, so time missed counts.":"<b>Per g</b>: value per game played, which ranks how well a player has played."} Stats are per game. Same pool and punts as the rank ladder; Proj is the forward-looking version.</p>`
+  $("rkList").innerHTML=`<p class="bzcap">Actual 9-cat value, ${span}. ${tot?"<b>Total</b>: per-game value × games played, so time missed counts.":"<b>Per g</b>: value per game played, which ranks how well a player has played."} Stats are per game. Same pool and punts as the rank ladder; Proj is the forward-looking version.</p>`
     +(top.length?listHTML(top,"G"):`<div class="empty">Nobody here.</div>`);
   if(top.length&&isDesk()&&ML){const el=$("rkList");el.innerHTML=deskWrap(el.innerHTML,top)}
 }
@@ -4252,7 +4256,7 @@ function renderUS(){
   const k=S.usSort==="d"&&w==="season"?"usg":S.usSort,low=k==="rk"||k==="to",dir=(low?-1:1)*S.usDir;
   rows.sort((a,b)=>((b[k]??-1e9)-(a[k]??-1e9))*dir);
   const shown=lgFilter(rows).slice(0,300);paintLg();
-  const span=w==="season"?"this season":w==="g3"?"each player's last 3 games played":`${sh(W.from)}–${sh(W.to)}`;
+  const span=w==="season"?"this season":`${sh(W.from)}–${sh(W.to)}`;
   $("rkStatus").textContent=`${rows.length} · ${S.usMin}+ min`;
   const cols=USCOL.filter(([c])=>c!=="d"||w!=="season");
   const fmt=(c,o)=>{const v=o[c];if(v==null)return"–";
@@ -4834,16 +4838,16 @@ const pcF=(k,v)=>v==null?"–":k==="fg"||k==="ft"?(v||0).toFixed(3).replace(/^0/
 const xpPv=(x,k)=>k==="fg"?x.fgm/Math.max(x.fga,1e-9):k==="ft"?x.ftm/Math.max(x.fta,1e-9):x[k];
 function pcRow(c,zs,z,v,v2){const k=c.k,N=zs.length,rank=1+zs.filter(x=>x>z).length,share=(N+1-rank)/N,cl=rank<=25?"up":rank>N-25?"dn":"";
   return`<div class="pcr${S.punt.has(k)?" off":""}"><b>${c.l}</b><span class="pcb"><i class="${cl}" style="width:${Math.max(3,Math.round(100*share))}%"></i></span><em class="${cl}">${rank>N?N+"+":"#"+rank}</em><span class="pcv">${pcF(k,v)}</span><span class="pcs">${pcF(k,v2)}</span></div>`}
-// What he's actually done, the same chart: each category's z-score in the chosen window (Season / 14D /
-// 7D / L3, remembered per device: pcWin) ranked among the top 130 players of that window.
-S.pcWin=store.get("pcWin","season");
+// What he's actually done, the same chart: each category's z-score in the chosen window (WINS,
+// remembered per device: pcWin) ranked among the top 130 players of that window.
+S.pcWin=winOf(store.get("pcWin","season"));
 function psPctAct(id,q,rq){if(!rq||!S.rk||!R.lf)return"";
   const ws=WINS.filter(w=>rq.w[w.k]&&rq.l&&rq.l[w.k]);if(!ws.length)return"";
-  const w=(ws.find(w=>w.k===S.pcWin)||ws[0]).k,rk=S.rk[w],a=rq.w[w],l=Object.fromEntries(R.lf.map((k,i)=>[k,rq.l[w][i]]));
+  const w=(ws.find(w=>w.k===S.pcWin)||ws[ws.length-1]).k,rk=S.rk[w],a=rq.w[w],l=Object.fromEntries(R.lf.map((k,i)=>[k,rq.l[w][i]]));
   const pool=Object.entries(R.players).filter(([pid])=>pid!==id&&rk[pid]<=ROST);if(pool.length<20)return"";
   const x=q&&q.xp&&hasPj(q)?xpLine(q):null;
   const rows=CATS.map(c=>{const i=2+R.cats.indexOf(c.k);return pcRow(c,pool.map(([,p])=>p.w[w][i]),a[i],xpPv(l,c.k),x?xpPv(x,c.k):null)}).join("");
-  const sw=`<div class="seg lnsw pcsw">${ws.map(o=>`<button data-pcw="${o.k}" aria-pressed="${o.k===w}">${{season:"Szn",d14:"14D",d7:"7D",g3:"L3"}[o.k]}</button>`).join("")}</div>`;
+  const sw=`<div class="seg lnsw pcsw">${ws.map(o=>`<button data-pcw="${o.k}" aria-pressed="${o.k===w}">${o.l}</button>`).join("")}</div>`;
   return`<section class="blk"><h3>Actual categories ${sw}</h3>
     <div class="pct"><div class="pcr pch"><b></b><span>${a[0]} game${a[0]===1?"":"s"} · vs the top ${ROST}</span><em>Rank</em><span class="pcv">Actual</span><span class="pcs">Proj</span></div>${rows}</div>
     <p class="stkn">What he's done per game in the window you pick, ranked in each category among the top ${ROST} players of that same window (TO: fewer is better; FG% and FT% count volume, so a good percentage on few shots ranks lower). Green = top 25 in the category, red = bottom 25. Proj is his rest-of-season projection, for comparison: a rank far from the projected chart's is a hot or cold stretch, or a role change the projection only partly believes.</p></section>`}
@@ -4913,8 +4917,8 @@ function psLogHTML(){const L=S.ps&&S.ps.log;if(!L)return`<p class="lgk">${S.ps&&
   if(!L.length)return`<p class="lgk">No regular-season games yet.</p>`;
   const act=SCATS.filter(c=>!S.punt.has(c.k)),V=g=>act.length?act.reduce((a,c)=>a+g.z[c.k],0)/act.length:0,md=d=>{const t=new Date(d);return isNaN(t)?"":(t.getMonth()+1)+"/"+t.getDate()};
   const avg=(gs,k)=>gs.reduce((a,g)=>a+g[k],0)/gs.length;
-  const win=[[5,"Last 5"],[10,"Last 10"],[20,"Last 20"],[L.length,"Season"]].filter(([n],i,a)=>n<=L.length&&(i===a.length-1||n<L.length)).map(([n,l])=>{const gs=L.slice(0,n),fga=avg(gs,"fga"),fta=avg(gs,"fta");
-    return`<tr><td>${l}</td><td>${f1(avg(gs,"min"))}</td>${["pts","reb","ast","tpm","stl","blk","to"].map(k=>`<td class="${nh(k).trim()}">${f1(avg(gs,k))}</td>`).join("")}<td>${fga?(avg(gs,"fgm")/fga).toFixed(3).replace(/^0/,""):"–"}</td><td>${fta?(avg(gs,"ftm")/fta).toFixed(3).replace(/^0/,""):"–"}</td><td class="vl ${vcls(gs.reduce((a,g)=>a+V(g),0)/gs.length)}">${sgn(gs.reduce((a,g)=>a+V(g),0)/gs.length)}</td></tr>`}).join("");
+  const win=WINS.map(w=>[winN(L,w),w.n]).filter(([n])=>n).map(([n,l])=>{const gs=L.slice(0,n),fga=avg(gs,"fga"),fta=avg(gs,"fta");
+    return`<tr><td>${l} <i class="psg">${n}g</i></td><td>${f1(avg(gs,"min"))}</td>${["pts","reb","ast","tpm","stl","blk","to"].map(k=>`<td class="${nh(k).trim()}">${f1(avg(gs,k))}</td>`).join("")}<td>${fga?(avg(gs,"fgm")/fga).toFixed(3).replace(/^0/,""):"–"}</td><td>${fta?(avg(gs,"ftm")/fta).toFixed(3).replace(/^0/,""):"–"}</td><td class="vl ${vcls(gs.reduce((a,g)=>a+V(g),0)/gs.length)}">${sgn(gs.reduce((a,g)=>a+V(g),0)/gs.length)}</td></tr>`}).join("");
   loadUsg(S.ps.id,L.slice(0,10));
   const rows=L.slice(0,10).map(g=>{const v=V(g),cats=["tpm","stl","blk","to"].map(k=>`<span class="sm${nh(k)}"><b>${g[k]}</b><i>${CL[k]}</i></span>`).join("")
       +`<span class="sm${nh("fg")}"><b>${g.fgm}/${g.fga}</b><i>fg</i></span><span class="sm${nh("ft")}"><b>${g.ftm}/${g.fta}</b><i>ft</i></span>`;
@@ -4990,7 +4994,7 @@ function rankChart(id){const h=RH&&RH.p&&RH.p[id],D=RH&&RH.d;if(!h||!D||D.length
   const E={s:last(h.s),f:last(h.f),x:last(h.x)},n0=k=>E[k]?E[k].v:"–";
   const cut=v=>v>lo&&v<hi?`<line x1="${L}" x2="${W-Rt}" y1="${r1(Y(v))}" y2="${r1(Y(v))}" class="rkcut"/>`:"";
   return`<h3>Rank over time <span id="rkDate">${md(D[D.length-1])}</span></h3><div class="rkc" id="rkLeg">
-    <div class="rkbig"><div class="f"><small>Last 14 days</small><b data-rk="f">${n0("f")}</b></div><div><small>Season</small><b data-rk="s">${n0("s")}</b></div></div>
+    <div class="rkbig"><div class="f"><small>Last 2 weeks</small><b data-rk="f">${n0("f")}</b></div><div><small>Season</small><b data-rk="s">${n0("s")}</b></div></div>
     <div class="rksub">Projected <b data-rk="x">${n0("x")}</b> rest of season</div>
     <svg viewBox="0 0 ${W} ${H}" class="vchart gchart rkch" id="rkChart" data-d='${JSON.stringify(D.map((d,i)=>[r1(X(d)),md(d),h.s[i],h.f[i],h.x[i],h.s[i]?r1(Y(h.s[i])):0,h.f[i]?r1(Y(h.f[i])):0,0]))}'>
     ${grid.map(v=>`<line x1="${L}" x2="${W-Rt}" y1="${r1(Y(v))}" y2="${r1(Y(v))}" class="g0"/><text x="${W-Rt+6}" y="${r1(Y(v))+3.5}" class="gy" style="text-anchor:start">${v}</text>`).join("")}
@@ -4999,7 +5003,7 @@ function rankChart(id){const h=RH&&RH.p&&RH.p[id],D=RH&&RH.d;if(!h||!D||D.length
     <path d="${path(h.s)}" class="rks"/><path d="${path(h.f)}" class="rkf"/>
     <line id="rkX" y1="${T}" y2="${H-Bm}" class="rkxh" x1="-9" x2="-9"/>
     ${["s","f"].map(k=>E[k]?`<circle data-dot="${k}" cx="${r1(X(D[E[k].i]))}" cy="${r1(Y(E[k].v))}" r="4" class="rkd rk${k}"/>`:"").join("")}</svg>
-    <p class="stkn">His rank by day; up is better. <b>Last 14 days</b> (orange) is the fast line and <b>Season</b> the slow one, so read them like a moving-average crossover: orange above the season line means he's playing better than his season rank says. <b>Projected</b> is the model's rest-of-season rank. The dotted lines mark ${TOP} (starters in a 10-team league) and ${ROST} (rostered) when they fall inside his range. Drag across the chart to read any day. Standard 9-category ranks: your punts and weekly weights don't apply to the history. A break in a line means no games in that window.</p></div>`}
+    <p class="stkn">His rank by day; up is better. <b>Last 2 weeks</b> (orange) is the fast line and <b>Season</b> the slow one, so read them like a moving-average crossover: orange above the season line means he's playing better than his season rank says. <b>Projected</b> is the model's rest-of-season rank. The dotted lines mark ${TOP} (starters in a 10-team league) and ${ROST} (rostered) when they fall inside his range. Drag across the chart to read any day. Standard 9-category ranks: your punts and weekly weights don't apply to the history. A break in a line means no games in that window.</p></div>`}
 function rkBind(){const s=$("rkChart");if(!s)return;const P=JSON.parse(s.dataset.d||"[]"),xh=$("rkX"),dt=$("rkDate"),leg=$("rkLeg"),K=["s","f","x"];if(!P.length)return;
   const show=b=>{xh.setAttribute("x1",b[0]);xh.setAttribute("x2",b[0]);dt.textContent=b[1];
     K.forEach((k,j)=>{const v=b[2+j],el=leg.querySelector(`[data-rk="${k}"]`),dot=s.querySelector(`[data-dot="${k}"]`);if(el)el.textContent=v||"–";if(dot){dot.style.display=v?"":"none";if(v){dot.setAttribute("cx",b[0]);dot.setAttribute("cy",b[5+j])}}})};
@@ -5032,17 +5036,18 @@ function gameMarks(L,gs){return gs.map(g=>{const i=L.indexOf(g),d=(x=>isNaN(x)?"
   const pv=L.slice(i+1,i+6).map(x=>x.min);if(pv.length>=3){const a=pv.reduce((x,y)=>x+y,0)/pv.length;
     if(g.min<=a-6)return{c:"x",t:`${vs}: ${Math.round(g.min)} min, ${Math.round(a-g.min)} under his previous ${pv.length} with no foul trouble or blowout`}}
   return null})}
+S.roleWin=winOf(store.get("roleWin","season"));
 function psRole(id,q,rq){const h=[],L=S.ps&&S.ps.log;
-  if(L&&L.length){const wn=S.roleWin==="l15"?15:L.length,gs=L.slice(0,wn).reverse(),avg=(f,n)=>{const s=L.slice(0,n).map(f).filter(x=>x!=null);return s.length?s.reduce((a,b)=>a+b,0)/s.length:null};
+  if(L&&L.length){const rws=WINS.map(w=>({...w,g:winN(L,w)})).filter(w=>w.g>=2),rw=rws.find(w=>w.k===S.roleWin)||rws[rws.length-1]||{k:"season",g:L.length},wn=rw.g,wk=winN(L,WINS[0]),gs=L.slice(0,wn).reverse(),avg=(f,n)=>{const s=L.slice(0,n).map(f).filter(x=>x!=null);return s.length?s.reduce((a,b)=>a+b,0)/s.length:null};
     loadUsg(id,gs);
     const uw=(n)=>{const s=L.slice(0,n).filter(g=>g.usg!=null);const m=s.reduce((a,g)=>a+g.min,0);return m?s.reduce((a,g)=>a+g.usg*g.min,0)/m:null};
     const card=(k,title,big,sub,chart,foot,right)=>`<section class="blk rch"><div class="rchh"><h4>${title}</h4></div><b class="rbig">${big}</b><p class="rsub">${sub}</p>${chart}<div class="rft"><span>${foot}</span><b>${right}</b></div></section>`;
-    const uAll=uw(gs.length),u5=uw(5),sw=L.length>15?`<div class="seg rwin">${[["l15","Last 15"],["season","Season"]].map(([k,l])=>`<button data-rwin="${k}" aria-pressed="${(S.roleWin==="l15")===(k==="l15")}">${l}</button>`).join("")}</div>`:"";
+    const uAll=uw(gs.length),u5=wk?uw(wk):null,sw=rws.length>1?`<div class="seg rwin">${rws.map(w=>`<button data-rwin="${w.k}" title="${w.n}" aria-pressed="${w.k===rw.k}">${w.l}</button>`).join("")}</div>`:"";
     h.push(sw);
     const mk=gameMarks(L,gs),mz=mk.some(Boolean)?mk:null;
     const uc=gs.some(g=>g.usg!=null)?gameChart(gs,g=>g.usg,{k:"u",mk:mz,fmt:x=>Math.round(x)+"%"}):`<p class="lgk">Loading usage from each game's box score…</p>`;
-    h.push(`<div class="rgrid">`+card("u","Usage",uAll!=null?uAll.toFixed(1)+"%":"–",`share of the team's plays while he's on the floor · ${gs.length===L.length?"season, "+gs.length+" games":"last "+gs.length+" games"}`,uc,`each game from its box score, oldest to newest · ${gs.length>40?"dark line":"dashed"}: rolling 5`,u5!=null?`last 5: ${u5.toFixed(1)}%`:"")
-      +card("m","Minutes",avg(g=>g.min,L.length).toFixed(1),`a game · ${L.length} games${q&&q.xp?` · Proj ${f1(q.xp[0])}`:""}`,gameChart(gs,g=>g.min,{k:"m",max:40,mk:mz,fmt:x=>Math.round(x)+" min"}),"more minutes, more of everything",`last 5: ${avg(g=>g.min,5).toFixed(1)}`)+`</div>`);
+    h.push(`<div class="rgrid">`+card("u","Usage",uAll!=null?uAll.toFixed(1)+"%":"–",`share of the team's plays while he's on the floor · ${gs.length===L.length?"season, "+gs.length+" games":"last "+gs.length+" games"}`,uc,`each game from its box score, oldest to newest · ${gs.length>40?"dark line":"dashed"}: rolling 5`,u5!=null?`last week: ${u5.toFixed(1)}%`:"")
+      +card("m","Minutes",avg(g=>g.min,L.length).toFixed(1),`a game · ${L.length} games${q&&q.xp?` · Proj ${f1(q.xp[0])}`:""}`,gameChart(gs,g=>g.min,{k:"m",max:40,mk:mz,fmt:x=>Math.round(x)+" min"}),"more minutes, more of everything",wk?`last week: ${avg(g=>g.min,wk).toFixed(1)}`:"")+`</div>`);
     // the forest: which dips have an excuse (fouls, blowouts) and which don't
     const dl=g=>(d=>isNaN(d)?"":(d.getMonth()+1)+"/"+d.getDate())(new Date(g.date)),of=c=>gs.filter((g,i)=>mk[i]&&mk[i].c===c);
     const F=of("f"),Bo=of("b"),Xd=of("x"),cl=L.slice(0,5).filter(g=>{const m=mk[gs.indexOf(g)];return!m||m.c==="x"}),fs=g=>g.fr?(g.fr.satM>=1?` (sat ${Math.round(g.fr.satM)})`:""):` (${g.pf} PF)`;
@@ -5242,7 +5247,7 @@ function renderSheet(){
   const{id,tn}=S.ps,q=G&&G.players[id],rq=R&&R.players[id],B=S.bs,nm=psName(id,tn);
   const team=tn?tn.team:q?q.t:rq?rq.t:"";
   $("psTitle").textContent=nm;
-  $("psLink").href=`player.html?id=${encodeURIComponent(id)}&name=${encodeURIComponent(nm)}&team=${encodeURIComponent(team)}${tn?"&pos="+encodeURIComponent(tn.pos):""}`;
+  $("psLink").href=`player.html?id=${encodeURIComponent(id)}&name=${encodeURIComponent(nm)}&team=${encodeURIComponent(team)}${tn?"&pos="+encodeURIComponent(tn.pos):""}${R?"&asof="+R.asOf:""}`;
   const a=G&&B?analyst(id,tn):{text:tn?tonightNote(tn):""};
   const playsToday=q&&SC&&plays(q.t,etToday());
   const tabs=PSTABS.filter(([k])=>k!=="tonight"||tn||playsToday);
@@ -5263,7 +5268,7 @@ function renderSheet(){
     {const nl=newsLine(id);if(nl)h.push(nl)}
     if(rq&&S.rk){const m=S.mv[id];
       h.push(`<section class="blk"><h3>${9-S.punt.size}-cat rank <span>top ${TOP} start · top ${ROST} rostered</span></h3><div class="tiles">${WINS.map(w=>{const a=rq.w[w.k];
-        return tile({season:"Season",d14:"14 days",d7:"7 days",g3:"Last 3"}[w.k],a?S.rk[w.k][id]:0,a?a[0]+"g · "+Math.round(a[1])+"m":"",w.k==="g3"&&m?(m.hot?"up":m.cold?"dn":""):"")}).join("")}</div>
+        return tile(w.t,a?S.rk[w.k][id]:0,a?a[0]+"g · "+Math.round(a[1])+"m":"",w.k==="d7"&&m?(m.hot?"up":m.cold?"dn":""):"")}).join("")}</div>
         ${q&&B?`<div class="tiles t3">${tile("Now",B.now[id],"this season")}${tile("Projected",hasPj(q)?B.x[id]:0,q.b?"if luck evens out":q.rk?"rookie estimate":"no baseline",B.v[id]==="buy"?"up":B.v[id]==="sell"?"dn":"")}${tile("Last season",B.ly[id],"final rank")}</div>`:""}</section>`);const rc=rankChart(id);if(rc)h.push(`<section class="blk rkblk">${rc}</section>`)}
     {const cs=[psPct(id,q),psPctAct(id,q,rq),psDaily(id,q)].filter(Boolean);
       // two side by side on desktop; with all three, the two category charts pair up and tonight goes under
@@ -5310,8 +5315,8 @@ function readHTML(a){
 }
 // ---- Lines (player page > Projection): every window as one per-game line, like a box score.
 // Projected: next game, this week, next week (each game at that night's minutes and opponent:
-// lineOn()), rest of season (Proj) and at 30 minutes (same rates, a what-if). Actual: season, 14 and
-// 7 days, his last 3 games played and last season. Rank = where that per-game line
+// lineOn()), rest of season (Proj) and at 30 minutes (same rates, a what-if). Actual: the five
+// timeframes (WINS) and last season. Rank = where that per-game line
 // ranks on the Proj scale (projected rows) or in that window (actual rows), punts applied. A number is
 // green or red only when the category is a real strength or weakness in that line (|z| >= 0.75).
 // Projected / Actual is remembered per device (psLn).
@@ -5369,7 +5374,7 @@ function linesHTML(id,q,rq){
     for(const x of rows){if(!x.z)x.z=pjZ(x.l);if(x.r==null&&!x.tot)x.r=xr(x.l)}}
   if(S.psLn==="act"){
     const lf=R&&R.lf,ci=k=>2+R.cats.indexOf(k);
-    for(const[w,lab,sub]of[["season","Season",""],["d14","Last 14 days",""],["d7","Last 7 days",""],["g3","Last 3","last 3 games played"]]){
+    for(const[w,lab,sub]ofWINS.map(w=>[w.k,w.n,""])){
       const a=rq&&rq.w[w],L=rq&&rq.l&&rq.l[w];if(!a||!L||!lf)continue;const l={min:a[1]};lf.forEach((k,i)=>l[k]=L[i]);
       rows.push({lab,sub,g:a[0],l,z:Object.fromEntries(LNK.map(k=>[k,a[ci(k)]])),r:S.rk&&S.rk[w]&&S.rk[w][id],sel:w==="season"})}
     if(q&&q.b&&G.ly&&G.ly[id]){const F=G.rates,b=k=>q.b[F.indexOf(k)],mp=b("mpg"),pg=k=>b(k)*mp/36,ly=G.ly[id];

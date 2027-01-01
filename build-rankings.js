@@ -19,7 +19,8 @@ const fs = require('fs');
 
 const API = 'https://site.api.espn.com/apis/site/v2/sports/basketball/nba';
 const CATS = ['fg', 'ft', 'tpm', 'pts', 'reb', 'ast', 'stl', 'blk', 'to'];
-const WINDOWS = { season: 0, d30: 30, d14: 14, d7: 7 };
+// The site's one set of timeframes (Jan 2027): last week, 2 weeks, month, 2 months, season.
+const WINDOWS = { season: 0, d60: 60, d30: 30, d14: 14, d7: 7 };
 // Per-game stat line per window (l[window], fields LF), for the Ranks tab's cards.
 const LF = ['pts', 'reb', 'ast', 'stl', 'blk', 'tpm', 'to', 'fgm', 'fga', 'ftm', 'fta'];
 const POOL = 130, ITER = 4, G3 = 3, G3WIN = 10;
@@ -585,6 +586,8 @@ async function main() {
       if (p.tpos) (players[p.id].u || (players[p.id].u = {}))[w] = Math.round(1000 * p.use / p.tpos) / 10;
     }
   }
+  // (Not a timeframe on the page since Jan 2027: it's the role-change signal, minutes and usage over
+  // his last 3 games against before.)
   // g3: each player's last 3 games PLAYED, per game played. A rest night or a DNP is skipped,
   // not counted as a zero, so a regular who sat one doesn't sink (changed Nov 23, 2026; it used
   // to be the team's last 3 with misses as zeros). Only games within his team's last G3WIN, so

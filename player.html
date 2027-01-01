@@ -120,7 +120,7 @@ main{max-width:760px;margin-inline:auto}
 
 <main class="gut">
   <section class="blk" id="avgBlk" hidden>
-    <h3><span class="seg" id="rangeSeg"><button data-n="5">L5</button><button data-n="10" aria-pressed="true">L10</button><button data-n="20">L20</button><button data-n="0">Season</button></span><span id="span"></span></h3>
+    <h3><span class="seg" id="rangeSeg"><button data-w="7" title="Last week">1W</button><button data-w="14" title="Last 2 weeks">2W</button><button data-w="30" title="Last month">1M</button><button data-w="60" title="Last 2 months">2M</button><button data-w="0" title="Full season">Szn</button></span><span id="span"></span></h3>
     <div class="card" id="avg"></div>
   </section>
   <section class="blk" id="logBlk" hidden><h3>Games <span>newest first</span></h3><div class="gl" id="log"></div></section>
@@ -138,7 +138,7 @@ const BIG=["pts","reb","ast"],SMALL=["tpm","stl","blk","to","fg","ft"];
 const CL={pts:"pts",reb:"reb",ast:"ast",tpm:"3pm",stl:"stl",blk:"blk",to:"to",fg:"fg",ft:"ft"};
 const HI={pts:25,reb:8,ast:8,tpm:4,stl:3,blk:3};
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}}};
-const S={id:null,games:[],n:10,info:null,punt:new Set(store.get("punt",[]))};
+const S={id:null,games:[],w:30,n:0,info:null,punt:new Set(store.get("punt",[]))};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const sgn=(v,d=2)=>(v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(d);
@@ -258,13 +258,20 @@ function fmtDate(iso){
   return isNaN(d)?"":(d.getMonth()+1)+"/"+d.getDate();
 }
 
+// Timeframes: the same five as index.html (WINS), by date, ending on the day the ranks run through
+// (?asof= from the player page; yesterday in New York otherwise). S.w = days, 0 = season.
+const etD=x=>{const d=new Date(x);return isNaN(d)?"":new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York"}).format(d)};
+function winN(w){if(!w)return S.games.length;
+  const q=new URLSearchParams(location.search).get("asof"),t=new Date((/^\d{4}-\d\d-\d\d$/.test(q||"")?q:etD(Date.now()-864e5))+"T12:00:00Z");
+  t.setUTCDate(t.getUTCDate()+1-w);const from=t.toISOString().slice(0,10);return S.games.filter(g=>etD(g.date)>=from).length}
 function render(){
-  const all=S.games, n=S.n||all.length, gs=all.slice(0,n);
+  if(!winN(S.w))S.w=0;
+  const all=S.games, n=S.n=winN(S.w), gs=all.slice(0,n);
   $("avgBlk").hidden=false; $("logBlk").hidden=false; $("msg").innerHTML="";
   $("rangeSeg").querySelectorAll("button").forEach(b=>{
-    const v=+b.dataset.n;
-    b.setAttribute("aria-pressed",v===S.n);
-    b.disabled=v>0&&v>all.length;       // don't offer L20 when there are 4 games
+    const v=+b.dataset.w;
+    b.setAttribute("aria-pressed",v===S.w);
+    b.disabled=!winN(v);       // no games in that window
   });
   for(const g of all)g.value=valueOf(g.z);
   const a=avgOf(gs);a.value=gs.reduce((s,g)=>s+g.value,0)/gs.length;
@@ -330,11 +337,10 @@ async function load(){
     $("avgBlk").hidden=true;$("logBlk").hidden=true;
     return fail("No regular-season games yet this season.");
   }
-  if(S.games.length<S.n)S.n=S.games.length>=5?5:0;
   render();
 }
 
-$("rangeSeg").querySelectorAll("button").forEach(b=>b.onclick=()=>{if(!b.disabled){S.n=+b.dataset.n;render()}});
+$("rangeSeg").querySelectorAll("button").forEach(b=>b.onclick=()=>{if(!b.disabled){S.w=+b.dataset.w;render()}});
 // Back: return to wherever the page was opened from (the player sheet), else the main page.
 $("back").onclick=e=>{if(history.length>1&&document.referrer&&new URL(document.referrer).origin===location.origin){e.preventDefault();history.back()}};
 load();
