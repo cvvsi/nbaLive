@@ -734,7 +734,7 @@ p.capl{display:flex;align-items:center;flex-wrap:wrap;gap:0}p.nfol{margin:4px 0;
 .mleg i{display:inline-block;width:12px;height:7px;border-radius:1px;margin-right:4px;vertical-align:0}
 .mleg i.lo{background:color-mix(in oklab,var(--ball) 72%,var(--panel))}.mleg i.lf{width:2px;background:var(--ink)}.mleg i.lt{width:2px;background:var(--neg)}.mleg i.ls{background:color-mix(in oklab,var(--neg) 25%,var(--cell))}
 /* Lines / Luck check (player page > Projection): one per-game line per window, like a box score */
-.blk h3 .lnsw{margin-left:auto;float:right;margin-top:-4px}
+.blk h3 .lnsw{margin-left:auto;float:right;margin-top:-4px}.blk h3 .pcsw{margin:-7px 0 -8px}.pcsw button{padding:6px 11px}
 .plnw{overflow-x:auto}
 table.pln{width:100%;border-collapse:collapse;font:500 12.5px/1 var(--num)}
 .pln th{font:600 9.5px/1 var(--name);letter-spacing:.05em;color:var(--dim);text-align:right;padding:0 3px 6px}
@@ -4828,19 +4828,35 @@ function tile(l,r,sub,cl=""){return`<div class="tl ${r?"":"na"} ${cl}"><i>${l}</
 // The read, Proj and every number are the same as before; only the layout and a few new views
 // (category percentiles, tonight vs projection, minutes trend, teammate absences, all news) are new.
 const PSTABS=[["tonight","Tonight"],["overview","Overview"],["proj","Projection"],["log","Game log"],["role","Role"],["news","News"]];
+// One category row of the two charts below: bar and rank among the pool (zs = the pool's z-scores),
+// his number on the left, the other chart's number beside it for comparison.
+const pcF=(k,v)=>v==null?"–":k==="fg"||k==="ft"?(v||0).toFixed(3).replace(/^0/,""):f1(v);
+const xpPv=(x,k)=>k==="fg"?x.fgm/Math.max(x.fga,1e-9):k==="ft"?x.ftm/Math.max(x.fta,1e-9):x[k];
+function pcRow(c,zs,z,v,v2){const k=c.k,N=zs.length,rank=1+zs.filter(x=>x>z).length,share=(N+1-rank)/N,cl=rank<=25?"up":rank>N-25?"dn":"";
+  return`<div class="pcr${S.punt.has(k)?" off":""}"><b>${c.l}</b><span class="pcb"><i class="${cl}" style="width:${Math.max(3,Math.round(100*share))}%"></i></span><em class="${cl}">${rank>N?N+"+":"#"+rank}</em><span class="pcv">${pcF(k,v)}</span><span class="pcs">${pcF(k,v2)}</span></div>`}
+// What he's actually done, the same chart: each category's z-score in the chosen window (Season / 14D /
+// 7D / L3, remembered per device: pcWin) ranked among the top 130 players of that window.
+S.pcWin=store.get("pcWin","season");
+function psPctAct(id,q,rq){if(!rq||!S.rk||!R.lf)return"";
+  const ws=WINS.filter(w=>rq.w[w.k]&&rq.l&&rq.l[w.k]);if(!ws.length)return"";
+  const w=(ws.find(w=>w.k===S.pcWin)||ws[0]).k,rk=S.rk[w],a=rq.w[w],l=Object.fromEntries(R.lf.map((k,i)=>[k,rq.l[w][i]]));
+  const pool=Object.entries(R.players).filter(([pid])=>pid!==id&&rk[pid]<=ROST);if(pool.length<20)return"";
+  const x=q&&q.xp&&hasPj(q)?xpLine(q):null;
+  const rows=CATS.map(c=>{const i=2+R.cats.indexOf(c.k);return pcRow(c,pool.map(([,p])=>p.w[w][i]),a[i],xpPv(l,c.k),x?xpPv(x,c.k):null)}).join("");
+  const sw=`<div class="seg lnsw pcsw">${ws.map(o=>`<button data-pcw="${o.k}" aria-pressed="${o.k===w}">${{season:"Szn",d14:"14D",d7:"7D",g3:"L3"}[o.k]}</button>`).join("")}</div>`;
+  return`<section class="blk"><h3>Actual categories ${sw}</h3>
+    <div class="pct"><div class="pcr pch"><b></b><span>${a[0]} game${a[0]===1?"":"s"} · vs the top ${ROST}</span><em>Rank</em><span class="pcv">Actual</span><span class="pcs">Proj</span></div>${rows}</div>
+    <p class="stkn">What he's done per game in the window you pick, ranked in each category among the top ${ROST} players of that same window (TO: fewer is better; FG% and FT% count volume, so a good percentage on few shots ranks lower). Green = top 25 in the category, red = bottom 25. Proj is his rest-of-season projection, for comparison: a rank far from the projected chart's is a hot or cold stretch, or a role change the projection only partly believes.</p></section>`}
 // His categories against the players who matter in a 10-team league: the top 130 by Proj (the
 // rosterable pool), ranked on Proj per game. A player outside 130 is placed where he'd slot among them.
 function psPct(id,q){if(!q||!q.xp||!G.zp)return"";const B=S.bs;
   const pool=Object.entries(G.players).filter(([pid,p])=>pid!==id&&p.xp&&B&&hasPj(p)&&B.x[pid]<=ROST),N=pool.length;if(N<20)return"";
   const x=xpLine(q),me=zx(q),F=G.rates,r=k=>q.r[F.indexOf(k)];
   const so={pts:"pts",reb:"reb",ast:"ast",tpm:"tpm",stl:"stl",blk:"blk",to:"to"};
-  const fv=(k,v)=>k==="fg"||k==="ft"?(v||0).toFixed(3).replace(/^0/,""):f1(v);
-  const rows=CATS.map(c=>{const k=c.k,zs=pool.map(([,p])=>zx(p)[k]),rank=1+zs.filter(z=>z>me[k]).length,share=(N+1-rank)/N;
-    const pv=k==="fg"?(x.fgm/Math.max(x.fga,1e-9)):k==="ft"?(x.ftm/Math.max(x.fta,1e-9)):x[k];
+  const rows=CATS.map(c=>{const k=c.k;
     const now=k==="fg"?r("fg")/100:k==="ft"?(r("ft")||0)/100:q.pg[G.pgf.indexOf(so[k])];
-    const cl=rank<=25?"up":rank>N-25?"dn":"";
-    return`<div class="pcr${S.punt.has(k)?" off":""}"><b>${c.l}</b><span class="pcb"><i class="${cl}" style="width:${Math.max(3,Math.round(100*share))}%"></i></span><em class="${cl}">${rank>N?N+"+":"#"+rank}</em><span class="pcv">${fv(k,pv)}</span><span class="pcs">${fv(k,now)}</span></div>`}).join("");
-  return`<section class="blk"><h3>His categories <span>projected per game, ranked among the top ${ROST}</span></h3>
+    return pcRow(c,pool.map(([,p])=>zx(p)[k]),me[k],xpPv(x,k),now)}).join("");
+  return`<section class="blk"><h3>Projected categories <span>rest of season, per game</span></h3>
     <div class="pct"><div class="pcr pch"><b></b><span>Projected · vs the top ${ROST}</span><em>Rank</em><span class="pcv">Proj</span><span class="pcs">Now</span></div>${rows}</div>
     <p class="stkn">Ranked on Proj per game among the ${N} players projected inside the top ${ROST}, the ones on rosters in a 10-team league (TO: fewer is better). The bar and rank are on his projection, not this season so far. Green = top 25 in the category, red = bottom 25. Now is this season's average, for comparison.</p></section>`}
 // Tonight's projection, ours against the sportsbooks: each stat's book line and the average it implies,
@@ -5249,7 +5265,9 @@ function renderSheet(){
       h.push(`<section class="blk"><h3>${9-S.punt.size}-cat rank <span>top ${TOP} start · top ${ROST} rostered</span></h3><div class="tiles">${WINS.map(w=>{const a=rq.w[w.k];
         return tile({season:"Season",d14:"14 days",d7:"7 days",g3:"Last 3"}[w.k],a?S.rk[w.k][id]:0,a?a[0]+"g · "+Math.round(a[1])+"m":"",w.k==="g3"&&m?(m.hot?"up":m.cold?"dn":""):"")}).join("")}</div>
         ${q&&B?`<div class="tiles t3">${tile("Now",B.now[id],"this season")}${tile("Projected",hasPj(q)?B.x[id]:0,q.b?"if luck evens out":q.rk?"rookie estimate":"no baseline",B.v[id]==="buy"?"up":B.v[id]==="sell"?"dn":"")}${tile("Last season",B.ly[id],"final rank")}</div>`:""}</section>`);const rc=rankChart(id);if(rc)h.push(`<section class="blk rkblk">${rc}</section>`)}
-    {const pc=psPct(id,q),dl=psDaily(id,q);if(pc&&dl)h.push(`<div class="ov2">${pc}${dl}</div>`);else h.push(pc+dl)}
+    {const cs=[psPct(id,q),psPctAct(id,q,rq),psDaily(id,q)].filter(Boolean);
+      // two side by side on desktop; with all three, the two category charts pair up and tonight goes under
+      h.push(cs.length>1?`<div class="ov2">${cs[0]}${cs[1]}</div>${cs[2]||""}`:cs.join(""))}
     if(a.text)h.push(`<section class="blk"><h3>The read <span>from the numbers, 10-team league</span></h3>${readHTML(a)}</section>`);
     if(q&&q.up&&B){const uv=B.val(q.up),ur=1+B.xs.filter(t=>t>uv).length;
       if(ur<=ROST&&ur<(hasPj(q)?B.x[id]:B.now[id])-25)h.push(`<div class="ups"><b>#${ur}</b><p>If the minutes reach <b>${q.up[1]} a game</b>, these per-minute numbers rank around #${ur}. That's the upside.</p></div>`)}
@@ -5485,6 +5503,7 @@ $("psBody").addEventListener("click",e=>{
     return}
   const t=e.target.closest("[data-pst]");if(t){S.ps.tab=t.dataset.pst;S.ps.sel=null;renderSheet();$("psPanel").scrollTop=0;return}
   const rw=e.target.closest("[data-rwin]");if(rw){S.roleWin=rw.dataset.rwin;store.set("roleWin",S.roleWin);renderSheet();return}
+  const pw=e.target.closest("[data-pcw]");if(pw){S.pcWin=pw.dataset.pcw;store.set("pcWin",S.pcWin);renderSheet();return}
   const ln=e.target.closest("[data-psln]");if(ln){S.psLn=ln.dataset.psln;store.set("psLn",S.psLn);renderSheet();return}
   const os=e.target.closest("[data-ovs]");if(os){const i=$("ovM");i.value=Math.max(0,Math.min(48,Math.round((parseFloat(i.value)||0)+ +os.dataset.ovs)));ovPreview();return}
   const ou=e.target.closest("[data-ovu]");if(ou){const box=ou.closest(".ovb");box.dataset.span=ou.dataset.ovu;box.querySelectorAll("[data-ovu]").forEach(b=>b.setAttribute("aria-pressed",b===ou));
